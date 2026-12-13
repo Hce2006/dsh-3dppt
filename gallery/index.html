@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 3D 拆解演示</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="#/">
+      <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <rect x="3" y="5" width="18" height="12" rx="1.5"/>
+        <path d="M7 21h10M6 11h5M6 13.5h8"/>
+      </svg>
+      <span>
+        <span class="brand-name">3D 3D 拆解演示</span>
+        <span class="brand-sub">3D 拆解演示</span>
+      </span>
+    </a>
+
+    <nav class="nav">
+      <div class="nav-group">创作</div>
+      <a href="#/" data-view="home"><i data-icon="home"></i><span>概览</span></a>
+      <a href="#/templates" data-view="templates"><i data-icon="grid"></i><span>模板库</span><span class="nav-count" id="tpl-count"></span></a>
+      <a href="#/assets" data-view="assets"><i data-icon="assets"></i><span>素材库</span><span class="nav-count" id="asset-count"></span></a>
+      <a href="#/cases" data-view="cases"><i data-icon="book"></i><span>案例</span></a>
+      <div class="nav-group">资料</div>
+      <a href="#/works" data-view="works"><i data-icon="works"></i><span>我的作品</span><span class="nav-count" id="work-count"></span></a>
+      <a href="#/method" data-view="method"><i data-icon="doc"></i><span>方法论</span></a>
+    </nav>
+
+    <div class="rail-foot" id="rail-foot"></div>
+  </aside>
+
+  <main class="main" id="app"></main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

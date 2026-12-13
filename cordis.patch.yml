@@ -1,0 +1,5 @@
+# 3D 演示页锻造:Host 半边(注册 skill、登记作品、模板查询、像素诊断、面板页面和作品库接口)。
+# 浏览器半边由 package.json 的 dsh.client 声明加载。
+- insert:
+    - id: 3dppt
+      name: 'dsh-3dppt'

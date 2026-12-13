@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="3D 拆解演示">
+  <!-- 3D 拆解：中央立方体 + 三个分离块 + 拆解方向线
+       主题 = 三维空间里把结构拆开来看
+       无底板、无阴影、无文字，颜色克制（墨黑主体 + 一处克莱因蓝强调） -->
+  <g fill="none" stroke="#0a0a0a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 主体立方体：顶面 + 正面 + 侧面 -->
+    <path d="M13.5 15.2 L18 12.6 L22.5 15.2 L18 17.8 Z" />
+    <path d="M13.5 15.2 L13.5 21.4 L18 24 L18 17.8 Z" />
+    <path d="M22.5 15.2 L22.5 21.4 L18 24 L18 17.8 Z" />
+  </g>
+
+  <!-- 拆解出去的三个小方块：左上 / 右上 / 下方 -->
+  <g fill="#0a0a0a">
+    <path d="M6.2 8.4 a1.55 1.55 0 1 0 0.01 0 Z" />
+    <path d="M29.4 7.2 a1.4 1.4 0 1 0 0.01 0 Z" />
+    <path d="M18.2 29.6 a1.5 1.5 0 1 0 0.01 0 Z" />
+  </g>
+
+  <!-- 拆解方向线：从主体指向碎片，短虚线 -->
+  <g stroke="#0a0a0a" stroke-width="1.1" stroke-linecap="round" opacity="0.55">
+    <path d="M12.4 13.9 L8.2 10.1" />
+    <path d="M23.6 13.4 L27.6 9.8" />
+    <path d="M18 24.9 L18 27.6" />
+  </g>
+
+  <!-- 克莱因蓝强调：右下角一个分离块，表示"聚焦到某个模块" -->
+  <path d="M28.6 24.4 a1.55 1.55 0 1 0 0.01 0 Z" fill="#002FA7" />
+  <path d="M23.6 21.5 L27.0 23.3" stroke="#002FA7" stroke-width="1.1" stroke-linecap="round" opacity="0.7" />
+</svg>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3dppt 最小示例</title>
+<link rel="stylesheet" href="../assets/deck.css">
+<style>
+/* 只写场景特有的版式，骨架样式来自 deck.css */
+.slide { padding: 0 9vw; }
+
+.cv-title {
+  font-family: var(--serif);
+  font-size: min(8vw, 14vh);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.cv-sub { margin-top: 4vh; font-size: 1.6vw; opacity: .6; letter-spacing: .2em; }
+
+.kpi {
+  font-size: min(16vw, 28vh);
+  font-weight: 200;
+  letter-spacing: -.04em;
+  line-height: 1;
+  color: var(--accent);
+}
+.kpi-label { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; opacity: .5; margin-top: 2vh; }
+
+.h-md { font-family: var(--serif); font-size: min(4vw, 7vh); font-weight: 400; line-height: 1.4; }
+.body { margin-top: 4vh; font-size: 1.4vw; line-height: 2; opacity: .7; max-width: 40em; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; margin-top: 6vh; }
+.cell { border-top: 1px solid var(--line); padding-top: 2vh; }
+.cell .k { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; opacity: .5; }
+.cell .v { font-size: 1.5vw; margin-top: 1vh; }
+</style>
+</head>
+<body class="theme-a">
+
+<div id="deck">
+
+  <section class="slide" data-id="cover" data-note="封面。报题目，停两秒。">
+    <div class="cv-title">3dppt</div>
+    <div class="cv-sub">最小可运行示例</div>
+  </section>
+
+  <section class="slide" data-id="kpi" data-note="数字页。KPI 占屏宽 16%，是这个场景的核心特征。">
+    <div class="kpi">16%</div>
+    <div class="kpi-label">KPI 占屏幕宽度</div>
+  </section>
+
+  <section class="slide" data-id="text" data-note="文字页。标题是结论句，不是名词短语。">
+    <div class="h-md">先定版面骨架<br>再填内容</div>
+    <p class="body">反过来的做法几乎必然失败：文字长度不可预知、视觉重心无处安放、改一次要动全部。</p>
+  </section>
+
+  <section class="slide" data-id="grid" data-note="网格页。展示两列对照。">
+    <div class="h-md">三类场景，三套语言</div>
+    <div class="grid2">
+      <div class="cell">
+        <div class="k">A · 工科</div>
+        <div class="v">图、表、代码、数据</div>
+      </div>
+      <div class="cell">
+        <div class="k">B · 人文</div>
+        <div class="v">场景、意境、一句话</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div id="bar"></div>
+<div id="hint">← → 翻页 · ESC 总览 · P 讲稿</div>
+<div id="ov"></div>
+<div id="sp"><div class="t">讲稿备注</div><div class="n" id="sp-n"></div></div>
+
+<script src="../assets/deck-core.js"></script>
+<script>
+  Deck.init({ slides: '.slide' });
+</script>
+</body>
+</html>

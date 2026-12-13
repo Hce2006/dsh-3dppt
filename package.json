@@ -1,0 +1,67 @@
+{
+  "name": "dsh-3dppt",
+  "version": "0.4.0",
+  "description": "3D 演示页锻造 · 用 Three.js 做能拆解的三维答辩 deck：总装 → 拆解 → 聚焦，每个模块单独讲。含模板、素材库和像素诊断。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "lib",
+    "gallery",
+    "skills",
+    "cases",
+    "locale",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "3d",
+    "threejs",
+    "presentation",
+    "ppt",
+    "slides",
+    "webgl",
+    "exploded-view",
+    "skill"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.1-rc.2 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hce2006/dsh-3dppt.git"
+  },
+  "homepage": "https://github.com/Hce2006/dsh-3dppt#readme",
+  "bugs": {
+    "url": "https://github.com/Hce2006/dsh-3dppt/issues"
+  },
+  "author": "Hce2006"
+}
