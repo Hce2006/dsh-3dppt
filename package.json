@@ -1,6 +1,6 @@
 {
   "name": "dsh-3dppt",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "3D 演示页锻造 · 用 Three.js 做能拆解的三维答辩 deck：总装 → 拆解 → 聚焦，每个模块单独讲。含模板、素材库和像素诊断。",
   "type": "module",
   "main": "lib/index.js",
@@ -16,6 +16,8 @@
   "files": [
     "lib",
     "gallery",
+    "assets",
+    "screenshots.json",
     "skills",
     "cases",
     "locale",
