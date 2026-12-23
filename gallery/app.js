@@ -19,6 +19,44 @@ let filter = 'all'
 let assetFilter = 'all'
 let openAsset = null
 
+const PREVIEW_META = window.DECK_FORGE_PREVIEW_META || {}
+const previewMeta = (id) => PREVIEW_META[id] || null
+const previewUrl = (id) => `${BASE}/preview.html?id=${encodeURIComponent(id)}`
+const previewThumb = (id) => `${BASE}/thumbs/${encodeURIComponent(id)}.jpg`
+
+/* ---------------- 预览浮层 ---------------- */
+function escapeClose(e) {
+  if (e.key === 'Escape') closePreview()
+}
+function closePreview() {
+  const el = document.querySelector('#preview-layer')
+  if (el) el.remove()
+  removeEventListener('keydown', escapeClose)
+}
+function openPreview(url, title) {
+  if (!url) return toast('没有可预览的文件')
+  closePreview()
+  const layer = document.createElement('div')
+  layer.className = 'preview-layer'
+  layer.id = 'preview-layer'
+  layer.innerHTML = `<div class="preview-frame-wrap">
+      <div class="preview-bar">
+        <span class="title">${esc(title || '预览')}</span>
+        <a href="${esc(url)}" target="_blank" rel="noopener">在新窗口打开</a>
+        <button type="button" class="btn ghost" id="preview-close">关闭</button>
+      </div>
+      <div class="preview-body">
+        <iframe src="${esc(url)}" allow="fullscreen" title="${esc(title || '预览')}"></iframe>
+      </div>
+    </div>`
+  document.body.appendChild(layer)
+  layer.addEventListener('click', (e) => {
+    if (e.target === layer) closePreview()
+  })
+  layer.querySelector('#preview-close').addEventListener('click', closePreview)
+  addEventListener('keydown', escapeClose)
+}
+
 /* ---------------- 图标 ---------------- */
 const ICONS = {
   home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
@@ -252,7 +290,7 @@ function viewCases() {
     <div class="eyebrow">案例</div>
     <h1 class="page-title">做过的东西</h1>
     <p class="page-lede">
-      三个真实项目，覆盖三类场景。看结构就够了 —— 关键做法比截图有用。
+      真实项目 + 近期热点选题，三类场景都有。看结构就够了 —— 关键做法比截图有用。
       「复用结构」会在新对话里填好同场景的模板。
     </p>
     <div class="case-grid">${cards}</div>
@@ -401,6 +439,19 @@ function assetCard(a) {
   const isOpen = openAsset === a.id
   const pitCount = (a.pitfalls || []).length
   const noteCount = (a.notes || []).length
+  const meta = previewMeta(a.id)
+  const canPreview = !!meta
+
+  const thumb = canPreview
+    ? `<button type="button" class="asset-thumb" data-asset-preview="${esc(a.id)}"
+         title="${esc(meta.caption || '打开实时预览')}" aria-label="预览：${esc(a.title)}">
+         <span class="asset-thumb-ph"><span>${esc(cat ? cat.label : '素材')}</span></span>
+         <img src="${esc(previewThumb(a.id))}" alt="" loading="lazy">
+         <span class="asset-thumb-play">▶ 预览</span>
+       </button>`
+    : `<div class="asset-thumb none">
+         <span class="asset-thumb-ph"><span>${esc(cat ? cat.label : '素材')}</span><em>暂无预览</em></span>
+       </div>`
 
   const detail = isOpen
     ? `
@@ -434,25 +485,29 @@ function assetCard(a) {
 
   return `
     <article class="asset ${isOpen ? 'open' : ''}">
-      <div class="asset-head" data-asset-toggle="${esc(a.id)}">
-        <div class="asset-head-main">
-          <div class="asset-title">
-            <h3>${esc(a.title)}</h3>
-            <span class="asset-cat">${esc(cat ? cat.label : a.cat)}</span>
-            ${a.builtin ? '' : '<span class="asset-user">用户登记</span>'}
+      <div class="asset-main">
+        ${thumb}
+        <div class="asset-head" data-asset-toggle="${esc(a.id)}">
+          <div class="asset-head-main">
+            <div class="asset-title">
+              <h3>${esc(a.title)}</h3>
+              <span class="asset-cat">${esc(cat ? cat.label : a.cat)}</span>
+              ${a.builtin ? '' : '<span class="asset-user">用户登记</span>'}
+            </div>
+            <p>${esc(a.blurb)}</p>
+            <div class="asset-meta">
+              ${(a.tags || []).map((t) => `<span class="asset-tag">${esc(t)}</span>`).join('')}
+              ${noteCount ? `<span class="asset-stat">${noteCount} 要点</span>` : ''}
+              ${pitCount ? `<span class="asset-stat warn">${pitCount} 个坑</span>` : ''}
+              ${a.source ? `<span class="asset-src">${esc(a.source)}</span>` : ''}
+            </div>
           </div>
-          <p>${esc(a.blurb)}</p>
-          <div class="asset-meta">
-            ${(a.tags || []).map((t) => `<span class="asset-tag">${esc(t)}</span>`).join('')}
-            ${noteCount ? `<span class="asset-stat">${noteCount} 要点</span>` : ''}
-            ${pitCount ? `<span class="asset-stat warn">${pitCount} 个坑</span>` : ''}
-            ${a.source ? `<span class="asset-src">${esc(a.source)}</span>` : ''}
-          </div>
+          <span class="asset-arrow">${isOpen ? '−' : '+'}</span>
         </div>
-        <span class="asset-arrow">${isOpen ? '−' : '+'}</span>
       </div>
       ${detail}
       <div class="asset-foot">
+        ${canPreview ? `<button class="btn ghost preview-btn" data-asset-preview="${esc(a.id)}">▶ 预览</button>` : ''}
         <button class="btn ghost" data-asset-toggle="${esc(a.id)}">${isOpen ? '收起' : '看代码和坑'}</button>
         ${a.starter ? `<button class="btn" data-asset-use="${esc(a.id)}">用这个</button>` : ''}
         ${a.builtin ? '' : `<button class="btn ghost del" data-asset-del="${esc(a.id)}">删除</button>`}
@@ -506,6 +561,7 @@ function viewAssets() {
     <p class="page-lede">
       素材不是成品 deck，是<b>做 deck 时能直接拿来的零件</b> ——
       建模函数、贴图画法、布局套路，以及踩过的坑。
+      内置的每条都配了缩略图与<b>可交互预览</b>：能转、能拉滑杆、能看前后对比。
       ${all.length} 条素材，记了 ${pitTotal} 个坑。
     </p>
     <div class="tpl-toolbar">${chips}</div>
@@ -542,6 +598,13 @@ function render() {
 }
 
 function bindActions() {
+  // 缩略图加载失败：撤掉 img，露出底下的占位
+  document.querySelectorAll('.asset-thumb img').forEach((img) => {
+    const drop = () => img.remove()
+    if (img.complete && img.naturalWidth === 0) drop()
+    else img.addEventListener('error', drop, { once: true })
+  })
+
   // 点模板
   document.querySelectorAll('[data-tpl]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -576,6 +639,17 @@ function bindActions() {
       const id = el.getAttribute('data-asset-toggle')
       openAsset = openAsset === id ? null : id
       render()
+    })
+  })
+
+  // 素材：打开实时预览浮层
+  document.querySelectorAll('[data-asset-preview]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation()
+      const id = el.getAttribute('data-asset-preview')
+      if (!previewMeta(id)) return toast('这条素材还没有预览')
+      const a = (catalog.assets || []).find((x) => x.id === id)
+      openPreview(previewUrl(id), (a && a.title) || '素材预览')
     })
   })
 
@@ -632,7 +706,8 @@ function bindActions() {
       const id = btn.getAttribute('data-case-view')
       const c = catalog.cases.find((x) => x.id === id)
       if (!c) return
-      window.open(c.url, '_blank')
+      if (c.available === false) return toast('这份案例的预览文件还没有随插件提供')
+      openPreview(c.url, c.title)
     })
   })
   document.querySelectorAll('[data-case-reuse]').forEach((btn) => {
@@ -651,7 +726,10 @@ function bindActions() {
   // 作品：打开 / 移除
   document.querySelectorAll('[data-work-open]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      window.open(btn.getAttribute('data-work-open'), '_blank')
+      const url = btn.getAttribute('data-work-open')
+      const w = catalog.works.find((x) => x.url === url)
+      if (w && w.missing) return toast('文件已不在原位置，无法预览')
+      openPreview(url, (w && w.title) || '预览')
     })
   })
   document.querySelectorAll('[data-work-del]').forEach((btn) => {

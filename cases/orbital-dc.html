@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>轨道数据中心 · 把 AI 算力搬上天</title>
+<style>
+:root{--paper:#fff;--ink:#0a0a0a;--accent:#E8442A;--accent2:#002FA7;--muted:rgba(10,10,10,.58);--helper:rgba(10,10,10,.4);--line:rgba(10,10,10,.14);--line2:rgba(10,10,10,.3);--soft:#f5f5f4;--sans:'Inter','Helvetica Neue','Segoe UI','Microsoft YaHei UI','Microsoft YaHei',sans-serif;--mono:'JetBrains Mono','Cascadia Mono','Consolas',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+#deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;padding:6.5vh 5vw 8vh;display:none;flex-direction:column;justify-content:center;opacity:0}
+.slide.on{display:flex;opacity:1;animation:fade .5s cubic-bezier(.2,0,.3,1)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--helper);margin-bottom:2.4vh;text-transform:uppercase}
+h1{font-weight:300;font-size:min(4.2vw,7.6vh);line-height:1.1;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:min(1.5vw,2.55vh);line-height:1.72;color:var(--muted);max-width:52em;margin-top:2.8vh;font-weight:300}
+.rule{width:54px;height:2px;background:var(--accent);margin-top:3vh}
+.small{font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--helper)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw;margin-top:4.6vh}
+.kpi .v{font-weight:200;font-size:min(5vw,9vh);line-height:1;letter-spacing:-.05em}
+.kpi .v small{font-size:.3em;font-weight:400;margin-left:.1em;opacity:.6}
+.kpi .l{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);margin-top:1.2vh;line-height:1.6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.2vw;margin-top:3vh}
+.card{border-top:2px solid var(--ink);padding-top:1.6vh}
+.card.b{border-top-color:var(--accent)}
+.card h4{font-size:min(1.4vw,2.25vh);font-weight:500;margin-bottom:1vh}
+.card p{font-size:min(1.05vw,1.9vh);line-height:1.72;color:var(--muted);font-weight:300}
+.flow{display:flex;align-items:center;gap:1.2vw;margin-top:4vh}
+.step{flex:1;border:1px solid var(--line2);padding:1.6vh 1.2vw;position:relative}
+.step .n{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--helper);margin-bottom:.8vh}
+.step h4{font-size:min(1.25vw,2.1vh);font-weight:500;margin-bottom:.7vh}
+.step p{font-size:min(.95vw,1.7vh);line-height:1.6;color:var(--muted)}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-1.1vw;top:50%;transform:translateY(-50%);color:var(--helper);font-size:14px}
+.cover .big{font-size:min(4.2vw,7.8vh);line-height:1.14;letter-spacing:-.03em;font-weight:300}
+.cover .big em{font-style:normal;color:var(--accent)}
+.cover .meta{position:absolute;right:5vw;bottom:8vh;text-align:right;font-family:var(--mono);font-size:11px;line-height:1.9;letter-spacing:.12em;color:var(--helper)}
+svg{max-width:100%;max-height:100%}
+#bar{position:fixed;left:0;bottom:0;height:2px;z-index:30;background:var(--accent);transition:width .45s ease}
+#cur{position:fixed;right:5vw;bottom:2.4vh;z-index:30;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--helper)}
+#hint{position:fixed;left:5vw;bottom:2.4vh;z-index:30;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--helper)}
+#note{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:32vh;overflow:auto;background:#0a0a0a;color:#f4f4f4;padding:2vh 5vw 2.6vh;font-size:min(1.15vw,1.95vh);line-height:1.8;display:none}
+#note.on{display:block}
+#note .t{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:#9a9a9a;margin-bottom:.8vh}
+#ov{position:fixed;inset:0;z-index:35;background:rgba(255,255,255,.97);display:none;flex-wrap:wrap;gap:1.4vw;align-content:center;justify-content:center;padding:6vh 5vw}
+#ov.on{display:flex}
+.ovc{width:15vw;height:8.4vw;min-width:110px;min-height:62px;border:1px solid var(--line2);display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;font-size:12px;color:var(--muted);padding:.6vw;text-align:center;line-height:1.4}
+.ovc:hover,.ovc.cur{border-color:var(--accent);color:var(--accent)}
+.ovc.cur{background:var(--soft)}
+.ovc b{font-family:var(--mono);font-size:10px;letter-spacing:.14em;margin-bottom:.5vh;color:var(--helper)}
+.slide.on .orbit{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s .4s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.slide.on .blink{animation:blink 1.8s ease-in-out infinite alternate}
+@keyframes blink{from{opacity:.3}to{opacity:1}}
+@media (max-width:900px){.two,.flow{grid-template-columns:1fr;flex-direction:column;align-items:stretch}.step:not(:last-child)::after{display:none}}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<section class="slide cover on" data-note="开场：2026 年 12 月 1 日，英伟达在 GTC 华盛顿大会期间发布 NVIDIA Space Computing 全栈加速计算平台，通过 Kyber Galaxy 为轨道数据中心提供基础设施。简单说：把 AI 推理算力放到卫星轨道上。">
+  <div class="kicker">2026 GTC 华盛顿 · 2026.12.01 · NVIDIA</div>
+  <div class="big">把<em>AI 算力</em><br>搬上轨道</div>
+  <div class="lede">英伟达推出 Space Computing 全栈加速计算平台，通过 Kyber Galaxy 为轨道数据中心提供计算基础设施。核心逻辑：太空太阳能 + 辐射散热。</div>
+  <div class="rule"></div>
+  <div class="meta">来源：财联社 2026-12-01<br>英伟达官网</div>
+</section>
+
+<section class="slide" data-note="一句话结论：轨道数据中心利用太空充足的太阳能和辐射散热，承接地面 AI 推理任务；同时在卫星数据采集源头附近处理数据，减少传输延迟。两个收益：能源与时效。">
+  <div class="kicker">01 · 结论先行</div>
+  <h1>不是把服务器<br>搬上天<br>是把<em>两个短板</em>换掉</h1>
+  <div class="two">
+    <div class="card b"><h4>能源</h4><p>太空里有充足的太阳能 — 地面数据中心电价与冷却能耗的约束，在轨道上换成了另一种成本结构。</p></div>
+    <div class="card"><h4>时效</h4><p>在卫星数据采集源头附近处理，减少数据传输延迟 — 把「传回地面再算」变成「在天上先算」。</p></div>
+  </div>
+</section>
+
+<section class="slide" data-note="关键名词别念错：NVIDIA Space Computing 是平台，Kyber Galaxy 是为轨道数据中心提供计算基础设施的产品名。不要把 Kyber Galaxy 说成火箭或卫星。">
+  <div class="kicker">02 · 两个名字</div>
+  <h1>平台叫 <em>Space Computing</em><br>底座叫 <em>Kyber Galaxy</em></h1>
+  <div class="kpis">
+    <div class="kpi"><div class="v">Space<br>Computing</div><div class="l">全栈加速计算平台 · 2026-12-01 发布</div></div>
+    <div class="kpi"><div class="v">Kyber<br>Galaxy</div><div class="l">轨道数据中心计算基础设施</div></div>
+    <div class="kpi"><div class="v">GTC<br>华盛顿</div><div class="l">发布场合 · 2026 年 12 月</div></div>
+  </div>
+</section>
+
+<section class="slide" data-note="为什么是「在轨处理」：遥感卫星每天拍大量数据，回传带宽和落地延迟是瓶颈。如果卫星上能先做推理，只把结论传回来，带宽和时效都省了。这是轨道数据中心最直接的应用场景。">
+  <div class="kicker">03 · 为什么在轨算</div>
+  <div style="display:flex;gap:3vw;align-items:center;flex:1;min-height:0">
+    <div style="flex:1">
+      <h1 style="font-size:min(3.2vw,5.8vh)">先算<br>再<em>传回</em></h1>
+      <div class="lede">卫星数据采集源头附近直接处理，减少数据传输延迟。地面只收到结果，而不是原始数据海。</div>
+    </div>
+    <figure style="flex:1">
+      <svg viewBox="0 0 460 360" width="460" height="360" aria-label="卫星在轨计算示意">
+        <defs><radialGradient id="earth" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#9ec5ff"/><stop offset="1" stop-color="#1d3a7a"/></radialGradient></defs>
+        <rect width="460" height="360" fill="#fafaf8"/>
+        <circle cx="170" cy="250" r="160" fill="url(#earth)" opacity=".9"/>
+        <ellipse class="orbit" cx="230" cy="170" rx="180" ry="70" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-dasharray="5 6" transform="rotate(-18 230 170)"/>
+        <g transform="translate(335,120)">
+          <rect x="-16" y="-12" width="32" height="22" fill="#11161f"/>
+          <rect x="-48" y="-8" width="26" height="14" fill="#002FA7"/>
+          <rect x="22" y="-8" width="26" height="14" fill="#002FA7"/>
+          <circle class="blink" cx="0" cy="-20" r="4" fill="#E8442A"/>
+        </g>
+        <text x="285" y="88" font-family="JetBrains Mono,Consolas,monospace" font-size="10.5" fill="#555">在轨推理 · 只回传结果</text>
+        <path class="orbit" d="M360 180 Q 300 300 210 330" fill="none" stroke="#E8442A" stroke-width="1.6" stroke-dasharray="6 6"/>
+        <text x="46" y="348" font-family="JetBrains Mono,Consolas,monospace" font-size="10" fill="#888">示意 · 非精确轨道</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" data-note="这一页讲清楚「不是科幻」的部分：它是一个产品化发布（有平台名、有基础设施名），但别把「轨道数据中心」说成已经大规模部署。发布 ≠ 全部建成，具体在轨规模我们没有数据，不下结论。">
+  <div class="kicker">04 · 冷静一下</div>
+  <h1>这是<em>发布</em><br>不是<em>已经建成</em></h1>
+  <div class="two">
+    <div class="card b"><h4>已经确认的</h4><p>2026-12-01 英伟达推出 NVIDIA Space Computing 全栈加速计算平台，通过 Kyber Galaxy 为轨道数据中心提供计算基础设施。</p></div>
+    <div class="card"><h4>还不能说的</h4><p>在轨发射规模、实际算力、部署时间表、成本数字 — 公开报道没有给出，这里不编。</p></div>
+  </div>
+  <div class="small" style="margin-top:3vh">来源：财联社 2026-12-01；另据同日报道，英伟达还发布 Nemotron 4、GeoNeMo 等成果</div>
+</section>
+
+<section class="slide" data-note="同一场 GTC 上英伟达还发了别的：Nemotron 4 开放权重模型（Ultra / Super / Lightning 三个版本）、生物医学 AI、GeoNeMo 地理空间工具包、5G/6G 网络智能化。轨道数据中心只是全栈布局的一角。">
+  <div class="kicker">05 · 同一场发布的版图</div>
+  <h1>算力不止往<em>太空</em>走</h1>
+  <div class="two">
+    <div class="card b"><h4>Nemotron 4</h4><p>新一代开放权重前沿大模型，三个版本：Ultra（复杂规划）/ Super（智能体，2027 初）/ Lightning（低成本批量）。</p></div>
+    <div class="card"><h4>GeoNeMo</h4><p>面向地球观测与太空数据分析的开放工具包，助力搭建地理空间基础模型与智能体。</p></div>
+    <div class="card"><h4>生物医学 AI</h4><p>联动多家机构，用 AI 赋能新药研发、医疗机器人与自动化实验室。</p></div>
+    <div class="card b"><h4>5G / 6G 智能化</h4><p>把 AI 算力触角延伸到通信网络。</p></div>
+  </div>
+</section>
+
+<section class="slide data-note" data-note="收束：轨道数据中心这件事，真正改变的不是「算力总量」，而是「算力的位置」。位置变了，能耗结构和数据时效都跟着变。">
+  <div class="kicker">06 · 收束</div>
+  <div class="cover big" style="font-size:min(3.8vw,7vh)">变的不是<em>算力多少</em><br>是算力<em>在哪</em></div>
+  <div class="lede">轨道数据中心 · NVIDIA Space Computing · Kyber Galaxy · 2026 年 12 月</div>
+  <div class="rule"></div>
+  <div class="small" style="margin-top:2vh">来源：财联社 2026-12-01；英伟达 GTC 华盛顿 2026</div>
+</section>
+
+</div>
+<div id="bar"></div>
+<div id="cur">01 / 07</div>
+<div id="hint">← → 翻页 · P 讲稿 · ESC 总览</div>
+<div id="note"><div class="t">讲稿 NOTES</div><div id="note-text"></div></div>
+<div id="ov"></div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var cur=document.getElementById('cur'),bar=document.getElementById('bar');
+  var note=document.getElementById('note'),noteText=document.getElementById('note-text'),ov=document.getElementById('ov');
+  var i=0,pad=function(n){return (n<10?'0':'')+n};
+  function show(n){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===n)});
+    i=n;cur.textContent=pad(n+1)+' / '+pad(slides.length);
+    bar.style.width=((n+1)/slides.length*100)+'%';
+    noteText.textContent=slides[n].getAttribute('data-note')||'';
+  }
+  function step(d){show(i+d)}
+  slides.forEach(function(s,k){
+    var c=document.createElement('div');c.className='ovc'+(k===i?' cur':'');
+    var title=s.querySelector('h1,.big');var txt=title?title.textContent.replace(/\s+/g,' ').slice(0,26):('第 '+(k+1)+' 页');
+    c.innerHTML='<b>'+pad(k+1)+'</b>'+txt;
+    c.addEventListener('click',function(){show(k);ov.classList.remove('on')});
+    ov.appendChild(c);
+  });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();step(1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();step(-1)}
+    else if(k==='p'||k==='P'){note.classList.toggle('on')}
+    else if(k==='Escape'){ov.classList.toggle('on')}
+    else if(k==='Home'){show(0)}else if(k==='End'){show(slides.length-1)}
+  });
+  var wl=0;
+  window.addEventListener('wheel',function(e){var now=Date.now();if(now-wl<900)return;if(Math.abs(e.deltaY)<12)return;wl=now;step(e.deltaY>0?1:-1)},{passive:true});
+  var tx=0;
+  window.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  window.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1)},{passive:true});
+  show(0);
+})();
+</script>
+</body>
+</html>

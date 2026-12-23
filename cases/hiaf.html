@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>强流重离子加速器 HIAF · 国家验收</title>
+<style>
+:root{--paper:#fff;--ink:#0a0a0a;--accent:#002FA7;--muted:rgba(10,10,10,.58);--helper:rgba(10,10,10,.4);--line:rgba(10,10,10,.14);--line2:rgba(10,10,10,.3);--soft:#f5f5f4;--sans:'Inter','Segoe UI','Microsoft YaHei UI','Microsoft YaHei',sans-serif;--mono:'JetBrains Mono','Cascadia Mono','Consolas',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+#deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;padding:6.5vh 5vw 8vh;display:none;flex-direction:column;justify-content:center;opacity:0}
+.slide.on{display:flex;opacity:1;animation:fade .5s cubic-bezier(.2,0,.3,1)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--helper);margin-bottom:2.4vh;text-transform:uppercase}
+h1{font-weight:300;font-size:min(4vw,7.2vh);line-height:1.14;letter-spacing:-.03em}
+h1 b{font-weight:400;color:var(--accent)}
+.lede{font-size:min(1.5vw,2.55vh);line-height:1.72;color:var(--muted);max-width:52em;margin-top:2.8vh;font-weight:300}
+.rule{width:54px;height:2px;background:var(--accent);margin-top:3vh}
+.small{font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--helper)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2vw;margin-top:4.2vh}
+.facts .f .v{font-weight:200;font-size:min(3.6vw,6.4vh);line-height:1;letter-spacing:-.04em}
+.facts .f .v small{font-size:.34em;font-weight:400;margin-left:.12em;opacity:.6}
+.facts .f .l{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);margin-top:1vh;line-height:1.5}
+.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:center;flex:1;min-height:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.2vw;margin-top:3vh}
+.card{border-top:2px solid var(--ink);padding-top:1.6vh}
+.card.b{border-top-color:var(--accent)}
+.card h4{font-size:min(1.35vw,2.2vh);font-weight:500;margin-bottom:1vh}
+.card p{font-size:min(1.05vw,1.85vh);line-height:1.72;color:var(--muted);font-weight:300}
+.quote{border-left:3px solid var(--accent);padding:1.5vh 1.4vw;background:var(--soft);font-size:min(1.15vw,2vh);line-height:1.75}
+.cover .big{font-size:min(3.8vw,6.9vh);line-height:1.2;letter-spacing:-.02em;font-weight:300}
+.cover .big em{font-style:normal;color:var(--accent)}
+.cover .meta{position:absolute;right:5vw;bottom:8vh;text-align:right;font-family:var(--mono);font-size:11px;line-height:1.9;letter-spacing:.12em;color:var(--helper)}
+svg{max-width:100%;max-height:100%}
+#bar{position:fixed;left:0;bottom:0;height:2px;z-index:30;background:var(--accent);transition:width .45s ease}
+#cur{position:fixed;right:5vw;bottom:2.4vh;z-index:30;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--helper)}
+#hint{position:fixed;left:5vw;bottom:2.4vh;z-index:30;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--helper)}
+#note{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:32vh;overflow:auto;background:#0a0a0a;color:#f4f4f4;padding:2vh 5vw 2.6vh;font-size:min(1.15vw,1.95vh);line-height:1.8;display:none}
+#note.on{display:block}
+#note .t{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:#9a9a9a;margin-bottom:.8vh}
+#ov{position:fixed;inset:0;z-index:35;background:rgba(255,255,255,.97);display:none;flex-wrap:wrap;gap:1.4vw;align-content:center;justify-content:center;padding:6vh 5vw}
+#ov.on{display:flex}
+.ovc{width:15vw;height:8.4vw;min-width:110px;min-height:62px;border:1px solid var(--line2);display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;font-size:12px;color:var(--muted);padding:.6vw;text-align:center;line-height:1.4}
+.ovc:hover{border-color:var(--accent);color:var(--accent)}
+.ovc.cur{border-color:var(--accent);color:var(--accent);background:var(--soft)}
+.ovc b{font-family:var(--mono);font-size:10px;letter-spacing:.14em;margin-bottom:.5vh;color:var(--helper)}
+.timeline{display:flex;flex-direction:column;gap:1.2vh;margin-top:3.4vh}
+.tl{display:grid;grid-template-columns:120px 1fr;gap:1.4vw;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:1vh}
+.tl .y{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--accent)}
+.tl p{font-size:min(1.1vw,1.95vh);line-height:1.6;color:var(--ink)}
+.slide.on .beam{stroke-dasharray:520;stroke-dashoffset:520;animation:draw 2.1s .4s cubic-bezier(.2,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.slide.on .dot{animation:blink 1.6s ease-in-out infinite alternate}
+@keyframes blink{from{opacity:.25}to{opacity:1}}
+@media (max-width:900px){.cols,.two,.facts{grid-template-columns:1fr}.facts{gap:1.4vh}}
+</style>
+</head>
+<body>
+<div id="deck">
+<section class="slide cover on" data-note="开场：2026 年 12 月 9 日，国家重大科技基础设施——强流重离子加速器装置 HIAF 通过国家验收，正式投入运行。地点在广东（惠州）。今天讲三件事：它是什么、验收意味着什么、它准备用来做什么。">
+  <div class="kicker">国家重大科技基础设施 · 2026.12.09 验收</div>
+  <div class="big">十七年，把<em>元素周期表</em><br>装进一台加速器</div>
+  <div class="lede">强流重离子加速器装置（HIAF）通过国家验收、正式投入运行。它是世界上脉冲流强最高的大型全离子加速器。</div>
+  <div class="rule"></div>
+  <div class="meta">来源：央广网 2026-12-10<br>经济日报 2026-12-10<br>中国科学院近代物理研究所</div>
+</section>
+
+<section class="slide" data-note="先把数字摆出来：2026-12-09 在广东通过验收；能加速氢到铀全部种类的离子；能区覆盖每核子百万电子伏特到数十亿电子伏特；建设历程从 2008 年提出构想到 2026 年验收，17 年。">
+  <div class="kicker">01 · 先看事实</div>
+  <h1>2026 年 12 月 9 日<br>正式<em style="font-style:normal;color:var(--accent)">投入运行</em></h1>
+  <div class="facts">
+    <div class="f"><div class="v">12·09</div><div class="l">通过国家验收</div></div>
+    <div class="f"><div class="v">H→U</div><div class="l">可加速元素周期表全部离子</div></div>
+    <div class="f"><div class="v">17<small>年</small></div><div class="l">2008 提出构想 → 2026 验收</div></div>
+    <div class="f"><div class="v">世界<small>最高</small></div><div class="l">脉冲流强 · 大型全离子加速器</div></div>
+  </div>
+  <div class="lede" style="margin-top:3vh">验收委员会：全部达到验收指标并优于设计指标，综合性能达到国际同类装置领先水平。</div>
+</section>
+
+<section class="slide" data-note="它到底能干什么：把元素周期表里从氢到铀的所有离子都加速起来。能区从每核子百万电子伏特到数十亿电子伏特——跨度好几个数量级，这在世界上只有极少数装置能做到。">
+  <div class="kicker">02 · 它是什么</div>
+  <div class="cols">
+    <div>
+      <h1 style="font-size:min(3vw,5.4vh)">从氢到铀<br>所有离子都能加速</h1>
+      <div class="lede">强流重离子加速器装置能加速元素周期表中从氢到铀所有种类的离子，能区覆盖从百万电子伏特每核子至数十亿电子伏特每核子。</div>
+      <div class="two" style="grid-template-columns:1fr;gap:1.6vh;margin-top:2vh">
+        <div class="card b"><h4>核心科学目标</h4><p>探索原子核存在极限、揭示核天体物理过程、推动核能开发与多学科应用。</p></div>
+        <div class="card"><h4>自主可控</h4><p>建设队伍实现强流重离子加速器与实验终端方法与技术的全链条自主可控。</p></div>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 460 380" width="460" height="380" aria-label="离子能区示意">
+        <rect width="460" height="380" fill="#fafaf8"/>
+        <line x1="60" y1="320" x2="420" y2="320" stroke="#0a0a0a" stroke-width="1.2"/>
+        <g font-family="JetBrains Mono,Consolas,monospace" font-size="11" fill="#666">
+          <text x="60" y="348">H（氢）</text><text x="200" y="348">中等质量</text><text x="372" y="348">U（铀）</text>
+        </g>
+        <path class="beam" d="M80 250 C 150 60, 300 60, 400 250" fill="none" stroke="#002FA7" stroke-width="2"/>
+        <g fill="#002FA7" class="dot">
+          <circle cx="100" cy="226" r="5"/><circle cx="160" cy="128" r="5"/><circle cx="240" cy="90" r="5"/><circle cx="320" cy="126" r="5"/><circle cx="380" cy="226" r="5"/>
+        </g>
+        <g font-family="JetBrains Mono,Consolas,monospace" font-size="10.5" fill="#555">
+          <text x="56" y="270">MeV/u</text><text x="330" y="84">数十亿 eV/u</text>
+        </g>
+      </svg>
+      <figcaption style="font-family:var(--mono);font-size:10.5px;color:var(--helper);margin-top:1vh">能区与离子种类示意 · 据公开报道绘制</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" data-note="为什么说是十七年：中科院近代物理研究所 2008 年首次提出建设 HIAF 构想；2025 年 10 月首次实现束流全线贯通；2026 年 7 月进入试运行；12 月 9 日通过国家验收。十七年不是一句形容词。">
+  <div class="kicker">03 · 十七年</div>
+  <h1 style="font-size:min(3.4vw,6vh)">从构想到验收<br>走了<em style="font-style:normal;color:var(--accent)">十七年</em></h1>
+  <div class="timeline">
+    <div class="tl"><span class="y">2008</span><p>中国科学院近代物理研究所首次提出建设 HIAF 的构想。</p></div>
+    <div class="tl"><span class="y">2025.10</span><p>首次实现束流全线贯通。</p></div>
+    <div class="tl"><span class="y">2026.07</span><p>进入试运行阶段，持续产出高水平科研成果。</p></div>
+    <div class="tl"><span class="y">2026.12.09</span><p>通过国家验收，正式投入运行，面向全球科研用户开放机时申请。</p></div>
+  </div>
+</section>
+
+<section class="slide" data-note="试运行阶段已经出了成果：产生并鉴别稀有核素铪-153；发现短寿命新核素镄-242 并澄清其长达 50 年的指认争议；在丰质子稀土区首次测量 35 个短寿命原子核的质量，获得该核区 20 年来首批精确质量数据。">
+  <div class="kicker">04 · 试运行已经出的成果</div>
+  <h1 style="font-size:min(3vw,5.4vh)">还没验收<br>就已经<em style="font-style:normal;color:var(--accent)">出成果</em></h1>
+  <div class="two">
+    <div class="card b"><h4>铪-153</h4><p>利用装置高流强、高品质束流，产生并鉴别稀有核素铪-153。</p></div>
+    <div class="card"><h4>镄-242</h4><p>发现短寿命新核素镄-242，澄清该核素长达 50 年的指认争议。</p></div>
+    <div class="card"><h4>35 个短寿命核</h4><p>在丰质子稀土区首次测量 35 个短寿命原子核的质量。</p></div>
+    <div class="card b"><h4>20 年来首批</h4><p>获得该核区 20 年来的首批精确质量数据。</p></div>
+  </div>
+</section>
+
+<section class="slide" data-note="它还是一项很实用的能力：航天所有上天的器件或重要部件都要通过重离子进行检测。这个装置以后可以做到部件级、甚至整星级——小卫星可以现场测试。">
+  <div class="kicker">05 · 不只是核物理</div>
+  <div class="cols">
+    <div>
+      <h1 style="font-size:min(3vw,5.4vh)">天上的东西<br>先来这里<em style="font-style:normal;color:var(--accent)">过一遍</em></h1>
+      <div class="lede">航天所有上天的器件或重要部件都要通过重离子进行检测。HIAF 将成为航天元器件的重要检测基地。</div>
+      <div class="quote" style="margin-top:2.4vh">「可以做到部件级，甚至到整星级——小卫星可以进行现场测试。」<br><span class="small" style="display:block;margin-top:1vh">—— 中科院近代物理研究所党委书记、副所长 胡正国</span></div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 400 340" width="400" height="340" aria-label="重离子检测示意">
+        <rect width="400" height="340" fill="#fafaf8"/>
+        <circle cx="110" cy="170" r="46" fill="none" stroke="#0a0a0a" stroke-width="2"/>
+        <circle cx="110" cy="170" r="10" fill="#0a0a0a"/>
+        <path class="beam" d="M110 170 L 270 170" stroke="#002FA7" stroke-width="2" stroke-dasharray="6 6"/>
+        <g class="dot"><circle cx="190" cy="170" r="5" fill="#002FA7"/><circle cx="240" cy="170" r="4" fill="#002FA7"/></g>
+        <rect x="270" y="130" width="86" height="80" fill="#1a2230"/>
+        <text x="272" y="230" font-family="JetBrains Mono,Consolas,monospace" font-size="10.5" fill="#555">航天器件 / 小卫星</text>
+        <text x="80" y="270" font-family="JetBrains Mono,Consolas,monospace" font-size="10.5" fill="#555">重离子束</text>
+      </svg>
+      <figcaption style="font-family:var(--mono);font-size:10.5px;color:var(--helper);margin-top:1vh">重离子检测示意</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" data-note="收束：世界脉冲流强最高的大型全离子加速器，通过国家验收并面向全球科研用户开放机时申请。三个关键词：全离子、高流强、开放。">
+  <div class="kicker">06 · 收束</div>
+  <div class="cover big" style="font-size:min(3.6vw,6.6vh)">全离子 · 高流强 · 开放<br>它现在<em style="font-style:normal;color:var(--accent)">正式运行</em>了</div>
+  <div class="lede">正式运行后，装置面向全球科研用户开放机时申请，吸引国际顶尖科学家及团队前来合作研究。</div>
+  <div class="rule"></div>
+  <div class="small" style="margin-top:2vh">数据来源：央广网《强流重离子加速器装置通过国家验收》2026-12-10；经济日报 2026-12-10</div>
+</section>
+</div>
+<div id="bar"></div>
+<div id="cur">01 / 08</div>
+<div id="hint">← → 翻页 · P 讲稿 · ESC 总览</div>
+<div id="note"><div class="t">讲稿 NOTES</div><div id="note-text"></div></div>
+<div id="ov"></div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var cur=document.getElementById('cur'),bar=document.getElementById('bar');
+  var note=document.getElementById('note'),noteText=document.getElementById('note-text'),ov=document.getElementById('ov');
+  var i=0,pad=function(n){return (n<10?'0':'')+n};
+  function show(n){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===n)});
+    i=n;cur.textContent=pad(n+1)+' / '+pad(slides.length);
+    bar.style.width=((n+1)/slides.length*100)+'%';
+    noteText.textContent=slides[n].getAttribute('data-note')||'';
+  }
+  function step(d){show(i+d)}
+  slides.forEach(function(s,k){
+    var c=document.createElement('div');c.className='ovc'+(k===i?' cur':'');
+    var title=s.querySelector('h1,.big');var txt=title?title.textContent.replace(/\s+/g,' ').slice(0,26):('第 '+(k+1)+' 页');
+    c.innerHTML='<b>'+pad(k+1)+'</b>'+txt;
+    c.addEventListener('click',function(){show(k);ov.classList.remove('on')});
+    ov.appendChild(c);
+  });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();step(1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();step(-1)}
+    else if(k==='p'||k==='P'){note.classList.toggle('on')}
+    else if(k==='Escape'){ov.classList.toggle('on')}
+    else if(k==='Home'){show(0)}else if(k==='End'){show(slides.length-1)}
+  });
+  var wl=0;
+  window.addEventListener('wheel',function(e){var now=Date.now();if(now-wl<900)return;if(Math.abs(e.deltaY)<12)return;wl=now;step(e.deltaY>0?1:-1)},{passive:true});
+  var tx=0;
+  window.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  window.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1)},{passive:true});
+  show(0);
+})();
+</script>
+</body>
+</html>

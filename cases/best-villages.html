@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最佳旅游乡村 · 2026 中国四村入选</title>
+<style>
+:root{--paper:#f7f5f0;--ink:#1c1a15;--mist:#454036;--dim:#625b48;--moss:#4f6b47;--moss2:#6d8c5e;--gold:#9a7633;--line:rgba(28,26,21,.14);--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;--sans:"Inter","PingFang SC","Microsoft YaHei UI",sans-serif;--mono:"JetBrains Mono","Consolas",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+#deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;padding:7vh 7vw 9vh;display:none;flex-direction:column;justify-content:center;opacity:0}
+.slide.on{display:flex;opacity:1;animation:fade 1s cubic-bezier(.4,0,.2,1)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:.34em;color:var(--dim);margin-bottom:4vh}
+.kicker b{color:var(--moss);font-weight:500}
+h1{font-weight:400;font-size:min(4.2vw,8vh);line-height:1.32;letter-spacing:.05em}
+h1 em{font-style:normal;color:var(--moss)}
+.lede{margin-top:3.6vh;font-size:min(1.6vw,2.8vh);line-height:2.1;letter-spacing:.04em;color:var(--mist);max-width:40em}
+.rule{width:60px;height:1px;background:var(--moss);margin-top:3.6vh}
+.small{font-family:var(--sans);font-size:11px;letter-spacing:.18em;color:var(--dim);line-height:1.9}
+.villages{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;margin-top:4.6vh;flex:1;align-items:stretch;min-height:0}
+.v{border-top:1px solid var(--line);padding-top:2vh;display:flex;flex-direction:column}
+.v svg{width:100%;height:auto;flex:0 0 auto}
+.v .prov{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--dim);margin-top:2vh}
+.v h3{font-size:min(2vw,3.4vh);font-weight:400;letter-spacing:.14em;margin:.9vh 0 1vh}
+.v p{font-size:min(1.05vw,1.9vh);line-height:1.95;color:var(--mist);letter-spacing:.02em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin-top:3vh}
+.card{border-top:1px solid var(--line);padding-top:1.8vh}
+.card h4{font-size:min(1.5vw,2.6vh);font-weight:400;letter-spacing:.12em;margin-bottom:1vh}
+.card p{font-size:min(1.15vw,2vh);line-height:2;color:var(--mist)}
+.cover .meta{position:absolute;right:7vw;bottom:9vh;text-align:right;font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--dim);line-height:2}
+.cover .big{font-size:min(4.4vw,8.4vh);line-height:1.3;letter-spacing:.05em;font-weight:400}
+.cover .big em{font-style:normal;color:var(--gold)}
+#bar{position:fixed;left:0;bottom:0;height:1px;z-index:30;background:linear-gradient(90deg,var(--moss),transparent);transition:width 1s ease}
+#cur{position:fixed;right:7vw;bottom:3vh;z-index:30;font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--dim)}
+#hint{position:fixed;left:7vw;bottom:3vh;z-index:30;font-family:var(--sans);font-size:10.5px;letter-spacing:.18em;color:var(--dim)}
+#note{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:32vh;overflow:auto;background:#1c1a15;color:#ece6da;padding:2vh 7vw 2.6vh;font-family:var(--sans);font-size:min(1.15vw,1.95vh);line-height:1.85;display:none}
+#note.on{display:block}
+#note .t{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:#9a9082;margin-bottom:.8vh}
+#ov{position:fixed;inset:0;z-index:35;background:rgba(247,245,240,.97);display:none;flex-wrap:wrap;gap:2vw;align-content:center;justify-content:center;padding:6vh 7vw}
+#ov.on{display:flex}
+.ovc{width:14vw;height:8vw;min-width:110px;min-height:62px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;font-size:13px;color:var(--mist);padding:.6vw;text-align:center;line-height:1.5}
+.ovc:hover,.ovc.cur{border-color:var(--moss);color:var(--ink)}
+.ovc b{font-family:var(--sans);font-size:10px;letter-spacing:.18em;margin-bottom:.5vh;color:var(--dim)}
+.slide.on .hill{stroke-dasharray:260;stroke-dashoffset:260;animation:draw 2.2s .4s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (max-width:900px){.villages{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<section class="slide cover on" data-note="开场：2026 年 12 月 10 日，联合国旅游组织在阿根廷布宜诺斯艾利斯公布 2026 年「最佳旅游乡村」名单，中国申报的浙江径山村、安徽西溪南村、海南博后村、云南芒景村入选。中国累计入选达到 23 个。">
+  <div class="kicker">联合国旅游组织 · <b>2026.12.10 布宜诺斯艾利斯</b></div>
+  <div class="big">中国四村<br>上了世界的<em>村庄名单</em></div>
+  <div class="lede">浙江径山村 · 安徽西溪南村 · 海南博后村 · 云南芒景村 入选 2026「最佳旅游乡村」，中国入选总数达 23 个。</div>
+  <div class="rule"></div>
+  <div class="meta">来源：央视网 2026-12-12<br>光明网 2026-12-12<br>联合国旅游组织</div>
+</section>
+
+<section class="slide" data-note="先说数量：这次中国申报 4 个、4 个全入选。加上前面的，中国入选总数达到 23 个。这个数字是央视/光明网报道里给的。">
+  <div class="kicker">01 · 三个数字</div>
+  <h1>4 个申报<br>4 个<em>全入选</em></h1>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw;margin-top:4.4vh">
+    <div style="border-top:1px solid var(--line);padding-top:1.8vh"><div style="font-size:min(5vw,9vh);font-weight:300;letter-spacing:-.03em">4<small style="font-size:.3em;margin-left:.1em">个村</small></div><div class="small" style="margin-top:1vh">本次入选</div></div>
+    <div style="border-top:1px solid var(--line);padding-top:1.8vh"><div style="font-size:min(5vw,9vh);font-weight:300;letter-spacing:-.03em">23<small style="font-size:.3em;margin-left:.1em">个</small></div><div class="small" style="margin-top:1vh">中国累计入选（总数）</div></div>
+    <div style="border-top:1px solid var(--line);padding-top:1.8vh"><div style="font-size:min(5vw,9vh);font-weight:300;letter-spacing:-.03em">12·10</div><div class="small" style="margin-top:1vh">名单公布 · 布宜诺斯艾利斯</div></div>
+  </div>
+</section>
+
+<section class="slide" data-note="四个村分属四个省：浙江、安徽、海南、云南——恰好是江南、皖南、海岛、西南山地四种地理气质。别把「最佳旅游乡村」当旅游广告，它评的是乡村作为旅游目的地的可持续与社区价值。">
+  <div class="kicker">02 · 四个村</div>
+  <h1>江南 · 皖南 · 海岛 · <em>西南山地</em></h1>
+  <div class="villages">
+    <div class="v">
+      <svg viewBox="0 0 200 110" aria-label="浙江径山村"><polygon class="hill" points="0,105 40,45 70,70 100,25 140,80 170,50 200,105" fill="#e3e8dd" stroke="#4f6b47" stroke-width="1.4"/><line x1="100" y1="25" x2="100" y2="95" stroke="#7c9a6d"/><rect x="92" y="70" width="16" height="12" fill="#4f6b47"/></svg>
+      <div class="prov">浙江 · 杭州 余杭</div><h3>径山村</h3><p>径山寺脚下的茶村。以径山茶和禅茶文化闻名，山脚村庄，茶园与古寺同一条上山路。</p>
+    </div>
+    <div class="v">
+      <svg viewBox="0 0 200 110" aria-label="安徽西溪南村"><polygon points="0,95 35,70 70,85 110,55 150,80 200,65 200,105 0,105" fill="#e3e8dd" stroke="#4f6b47" stroke-width="1.4"/><circle cx="150" cy="50" r="14" fill="#7c9a6d"/><circle cx="170" cy="62" r="10" fill="#7c9a6d"/></svg>
+      <div class="prov">安徽 · 黄山 徽州区</div><h3>西溪南村</h3><p>黄山南麓的千年古村，西溪绕村，徽派民居与枫杨林，古村落与湿地一起入选。</p>
+    </div>
+    <div class="v">
+      <svg viewBox="0 0 200 110" aria-label="海南博后村"><path d="M0 85 Q 60 75 100 88 T 200 80" fill="none" stroke="#4f6b47" stroke-width="1.6"/><circle cx="70" cy="45" r="18" fill="#7c9a6d"/><rect x="62" y="45" width="4" height="30" fill="#4f6b47"/><path d="M110 100 Q 130 70 150 100" fill="none" stroke="#7c9a6d" stroke-width="1.2"/></svg>
+      <div class="prov">海南 · 三亚 吉阳</div><h3>博后村</h3><p>三亚海边的黎族村落，亚龙湾旁。海岸线、椰林、民宿与黎族文化是它的名片。</p>
+    </div>
+    <div class="v">
+      <svg viewBox="0 0 200 110" aria-label="云南芒景村"><polygon points="0,100 30,55 65,75 95,30 130,70 165,42 200,100" fill="#e3e8dd" stroke="#4f6b47" stroke-width="1.4"/><polyline points="20,90 60,70 100,86 140,66 180,88" fill="none" stroke="#7c9a6d" stroke-width="1.2" stroke-dasharray="3 4"/></svg>
+      <div class="prov">云南 · 普洱 澜沧 景迈山</div><h3>芒景村</h3><p>景迈山古茶林里的布朗族村寨，世界文化遗产「普洱景迈山古茶林文化景观」核心区。</p>
+    </div>
+  </div>
+  <div class="small" style="margin-top:2vh">※ 各村地理描述为公开资料常识范围；本次入选事实来源：央视网、光明网 2026-12-12 报道</div>
+</section>
+
+<section class="slide" data-note="为什么值得讲：评选强调的不是「景有多美」，而是社区怎么参与、怎么可持续。四个村的共同点是——文化/生态资源是活的：茶、古村、海岸、古茶林。">
+  <div class="kicker">03 · 评的是什么</div>
+  <h1>不是选<em>最美</em><br>是选<em>活得下去</em></h1>
+  <div class="two">
+    <div class="card"><h4>乡村社区主体</h4><p>「最佳旅游乡村」看重的是乡村作为目的地，由社区参与、受益，旅游与本地生活共生。</p></div>
+    <div class="card"><h4>可持续的文化与自然</h4><p>四个村分别依托茶文化、徽州古村、海岸生态、古茶林景观——资源和人都还在村里。</p></div>
+  </div>
+  <div class="small" style="margin-top:3vh">※ 评选标准属常识性说明；本 deck 不展开联合国旅游组织细则数字。</div>
+</section>
+
+<section class="slide" data-note="收束：23 个入选，说明「乡村」这条路已经被世界看见。下次你去这些地方，记住这不是景区，是有人住着的村子。">
+  <div class="kicker">04 · 收束</div>
+  <div class="cover big" style="font-size:min(3.8vw,7vh)">村还在<br>人也在<br>所以<em>它活着</em></div>
+  <div class="lede">2026 最佳旅游乡村 · 中国累计 23 个</div>
+  <div class="rule"></div>
+  <div class="small" style="margin-top:2vh">来源：央视网 2026-12-12；光明网 2026-12-12</div>
+</section>
+
+</div>
+<div id="bar"></div>
+<div id="cur">01 / 05</div>
+<div id="hint">← → 翻页 · P 讲稿 · ESC 总览</div>
+<div id="note"><div class="t">讲稿 NOTES</div><div id="note-text"></div></div>
+<div id="ov"></div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var cur=document.getElementById('cur'),bar=document.getElementById('bar');
+  var note=document.getElementById('note'),noteText=document.getElementById('note-text'),ov=document.getElementById('ov');
+  var i=0,pad=function(n){return (n<10?'0':'')+n};
+  function show(n){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===n)});
+    i=n;cur.textContent=pad(n+1)+' / '+pad(slides.length);
+    bar.style.width=((n+1)/slides.length*100)+'%';
+    noteText.textContent=slides[n].getAttribute('data-note')||'';
+  }
+  function step(d){show(i+d)}
+  slides.forEach(function(s,k){
+    var c=document.createElement('div');c.className='ovc'+(k===i?' cur':'');
+    var title=s.querySelector('h1,.big');var txt=title?title.textContent.replace(/\s+/g,' ').slice(0,22):('第 '+(k+1)+' 页');
+    c.innerHTML='<b>'+pad(k+1)+'</b>'+txt;
+    c.addEventListener('click',function(){show(k);ov.classList.remove('on')});
+    ov.appendChild(c);
+  });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();step(1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();step(-1)}
+    else if(k==='p'||k==='P'){note.classList.toggle('on')}
+    else if(k==='Escape'){ov.classList.toggle('on')}
+    else if(k==='Home'){show(0)}else if(k==='End'){show(slides.length-1)}
+  });
+  var wl=0;
+  window.addEventListener('wheel',function(e){var now=Date.now();if(now-wl<1000)return;if(Math.abs(e.deltaY)<12)return;wl=now;step(e.deltaY>0?1:-1)},{passive:true});
+  var tx=0;
+  window.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  window.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1)},{passive:true});
+  show(0);
+})();
+</script>
+</body>
+</html>

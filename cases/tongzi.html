@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>「通」· 2026 海峡两岸年度汉字</title>
+<style>
+:root{--paper:#f7f5f0;--ink:#1a1713;--mist:#4f4838;--dim:#6e6555;--warm:#8a5f27;--warm2:#b8843a;--line:rgba(26,23,19,.14);--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;--sans:"Inter","PingFang SC","Microsoft YaHei UI",sans-serif;--mono:"JetBrains Mono","Consolas",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+#deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;padding:7vh 7vw 9vh;display:none;flex-direction:column;justify-content:center;opacity:0}
+.slide.on{display:flex;opacity:1;animation:fade 1s cubic-bezier(.4,0,.2,1)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:.34em;color:var(--dim);margin-bottom:4vh}
+.kicker b{color:var(--warm);font-weight:500}
+.big-char{font-size:min(36vh,22vw);line-height:1;font-weight:400;letter-spacing:0}
+h1{font-weight:400;font-size:min(4.4vw,8.2vh);line-height:1.34;letter-spacing:.06em}
+h1 em{font-style:normal;color:var(--warm)}
+.lede{margin-top:4vh;font-size:min(1.65vw,2.9vh);line-height:2.1;letter-spacing:.05em;color:var(--mist);max-width:38em}
+.rule{width:60px;height:1px;background:var(--warm);margin-top:4vh}
+.small{font-family:var(--sans);font-size:11px;letter-spacing:.18em;color:var(--dim);line-height:1.9}
+.quote{font-size:min(2.4vw,4.4vh);line-height:1.7;letter-spacing:.05em;border-left:2px solid var(--warm);padding-left:2.2vw;max-width:44em}
+.quote cite{display:block;font-style:normal;font-family:var(--sans);font-size:12px;letter-spacing:.18em;color:var(--dim);margin-top:2.4vh}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3vw;margin-top:5vh}
+.cell{border-top:1px solid var(--line);padding-top:2vh}
+.cell .c{font-size:min(4.4vw,8vh);color:var(--warm);line-height:1}
+.cell h4{font-size:min(1.6vw,2.8vh);font-weight:400;letter-spacing:.14em;margin:2vh 0 1.2vh}
+.cell p{font-size:min(1.15vw,2vh);line-height:1.95;color:var(--mist);letter-spacing:.04em}
+.cover .meta{position:absolute;right:7vw;bottom:9vh;text-align:right;font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--dim);line-height:2}
+.cover .center{flex:1;display:flex;align-items:center;justify-content:center}
+svg{max-width:100%;max-height:100%}
+#bar{position:fixed;left:0;bottom:0;height:1px;z-index:30;background:linear-gradient(90deg,var(--warm),transparent);transition:width 1s ease}
+#cur{position:fixed;right:7vw;bottom:3vh;z-index:30;font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--dim)}
+#hint{position:fixed;left:7vw;bottom:3vh;z-index:30;font-family:var(--sans);font-size:10.5px;letter-spacing:.18em;color:var(--dim)}
+#note{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:32vh;overflow:auto;background:#1a1713;color:#ece6da;padding:2vh 7vw 2.6vh;font-family:var(--sans);font-size:min(1.15vw,1.95vh);line-height:1.85;display:none}
+#note.on{display:block}
+#note .t{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:#9a9082;margin-bottom:.8vh}
+#ov{position:fixed;inset:0;z-index:35;background:rgba(247,245,240,.97);display:none;flex-wrap:wrap;gap:2vw;align-content:center;justify-content:center;padding:6vh 7vw}
+#ov.on{display:flex}
+.ovc{width:14vw;height:8vw;min-width:110px;min-height:62px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;font-size:13px;color:var(--mist);padding:.6vw;text-align:center;line-height:1.5}
+.ovc:hover,.ovc.cur{border-color:var(--warm);color:var(--ink)}
+.ovc b{font-family:var(--sans);font-size:10px;letter-spacing:.18em;margin-bottom:.5vh;color:var(--dim)}
+.slide.on .stroke{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.6s .4s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (max-width:900px){.row{grid-template-columns:1fr}.big-char{font-size:40vh}}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<section class="slide cover on" data-note="开场：2026 年 12 月 11 日，2026 海峡两岸年度汉字在台北揭晓——「通」字以超过 139 万票当选。今天不急着解释，先把这个字摆出来，看它为什么是它。">
+  <div class="kicker">2026 · 海峡两岸年度汉字 · <b>12 月 11 日 台北</b></div>
+  <div class="center"><div class="big-char">通</div></div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:3vw">
+    <div>
+      <h1 style="font-size:min(2.6vw,4.8vh)">一个「通」字<br>读出这一年的共同心声</h1>
+      <div class="lede" style="margin-top:2vh">总投票数超 1977 万人次，36 个候选字，「通」以逾 139 万票当选。</div>
+    </div>
+    <div class="meta">新华社 · 中新社<br>2026.12.11 台北</div>
+  </div>
+</section>
+
+<section class="slide" data-note="先看字本身：通——走之底，里面一个「甬」。路在脚下，行而不辍。当选词里说：通则致远、通则相知、通则共荣。">
+  <div class="kicker">01 · 这个字</div>
+  <div style="display:flex;align-items:center;gap:5vw">
+    <div class="big-char" style="font-size:min(26vh,18vw)">通</div>
+    <div>
+      <h1>走之底<br>路在脚下</h1>
+      <div class="lede">通则致远，就要行而不辍；<br>通则相知，就要往来不息；<br>通则共荣，就要携手同行。</div>
+      <div class="small" style="margin-top:2.4vh">—— 2026 海峡两岸年度汉字揭晓仪式主办方</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-note="票数要讲清楚：139 万票是「通」的得票，1977 万是全部投票人次，36 个候选字从 11 月启动遴选。两个数字量级不一样，别混。">
+  <div class="kicker">02 · 票数</div>
+  <h1>139 万票<br>从 <em>36</em> 个候选字里选出来</h1>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2.4vw;margin-top:5vh">
+    <div style="border-top:1px solid var(--line);padding-top:1.8vh"><div style="font-size:min(4vw,7vh);font-weight:400;letter-spacing:-.02em">139<small style="font-size:.3em;margin-left:.1em">万+</small></div><div class="small" style="margin-top:1vh">「通」字得票</div></div>
+    <div style="border-top:1px solid var(--line);padding-top:1.8vh"><div style="font-size:min(4vw,7vh);font-weight:400;letter-spacing:-.02em">1977<small style="font-size:.3em;margin-left:.1em">万</small></div><div class="small" style="margin-top:1vh">总投票人次</div></div>
+    <div style="border-top:1px solid var(--line);padding-top:1.8vh"><div style="font-size:min(4vw,7vh);font-weight:400;letter-spacing:-.02em">36<small style="font-size:.3em;margin-left:.1em">个</small></div><div class="small" style="margin-top:1vh">候选汉字</div></div>
+    <div style="border-top:1px solid var(--line);padding-top:1.8vh"><div style="font-size:min(4vw,7vh);font-weight:400;letter-spacing:-.02em">12·11</div><div class="small" style="margin-top:1vh">在台北揭晓</div></div>
+  </div>
+  <div class="lede" style="margin-top:4vh">活动自 11 月启动，经遴选产生 36 个候选汉字，两轮票选后「通」字胜出。</div>
+</section>
+
+<section class="slide" data-note="「通」不只是一层意思。主办方给的读法里至少有三层：路径之择（路怎么走）、沟通往来（人来人往）、互利共荣（一起把事做成）。">
+  <div class="kicker">03 · 三重读法</div>
+  <h1>路 · 人 · 事</h1>
+  <div class="row">
+    <div class="cell"><div class="c">路</div><h4>路径之择</h4><p>大势在前，路在脚下。通则致远，行而不辍。</p></div>
+    <div class="cell"><div class="c">人</div><h4>沟通往来</h4><p>通则相知，往来不息。多走动，多见面，多说话。</p></div>
+    <div class="cell"><div class="c">事</div><h4>互利共荣</h4><p>通则共荣，携手同行。把各自的日子过得更好。</p></div>
+  </div>
+</section>
+
+<section class="slide" data-note="这一年「通」在现实里长什么样：厦金「小三通」通航 25 周年，客运航线年度出入境旅客首次突破 200 万人次；厦金大桥厦门段在推进；翔安机场启用在即。海陆空三条线一起往「通」上走。">
+  <div class="kicker">04 · 现实里的「通」</div>
+  <h1>海 · 陆 · 空<em>三条线</em>都在往前走</h1>
+  <div class="row">
+    <div class="cell"><div class="c" style="font-size:min(2vw,3.6vh)">海</div><h4>「小三通」25 周年</h4><p>厦金「小三通」客运航线年度出入境旅客量首次突破 200 万人次。</p></div>
+    <div class="cell"><div class="c" style="font-size:min(2vw,3.6vh)">陆</div><h4>厦金大桥（厦门段）</h4><p>连接厦门本岛与大嶝岛；大嶝岛与金门直线距离不足 2 公里。</p></div>
+    <div class="cell"><div class="c" style="font-size:min(2vw,3.6vh)">空</div><h4>翔安机场启用在即</h4><p>厦门翔安机场启用在即 — 空中通道即将打开。</p></div>
+  </div>
+  <div class="small" style="margin-top:4vh">来源：海西晨报社社长、总编辑易福进在揭晓仪式上的致辞（中新社 2026-12-11）</div>
+</section>
+
+<section class="slide" data-note="这个评选不是今年才有：海峡两岸年度汉字评选从 2008 年开始办，此前已经评出 18 个年度汉字，今年是第 19 个。2008 那年是什么字我记不清，就不瞎说了，可以只讲「办了 19 届」。">
+  <div class="kicker">05 · 一年一字</div>
+  <div style="display:flex;align-items:center;gap:5vw">
+    <div style="font-size:min(9vw,16vh);line-height:1;color:var(--dim);letter-spacing:.04em">2008 →<br>2026</div>
+    <div>
+      <h1>一年一个字<br>写了<em>十九</em>年</h1>
+      <div class="lede">海峡两岸年度汉字评选自 2008 年起举办，此前已评出 18 个年度汉字。2026 年的「通」是第 19 个。</div>
+      <div class="small" style="margin-top:2.4vh">主办：厦门市海沧区文联、厦门市语言文字工作委员会办公室、厦门日报社、台湾旺旺中时媒体集团、厦门市两岸青年创业联盟等</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-note="国台办发言人陈斌华的回应可以直接引用，但要注意语气：这是官方表态，不是我们的评论。念完停一下。">
+  <div class="kicker">06 · 一个字的回响</div>
+  <div class="quote">
+    「一个『通』字抒发了两岸同胞要和平、要发展、要交流、要合作的共同心声。」
+    <cite>—— 国务院台办发言人 陈斌华 · 2026-12-16 例行新闻发布会</cite>
+  </div>
+  <div class="small" style="margin-top:4vh">来源：央视新闻 · 齐鲁晚报 2026-12-16</div>
+</section>
+
+<section class="slide" data-note="收束：别把字讲小了。它不是投票游戏的结果，是很多人对某一年的共同感受被压缩成一个字。念完停三秒。">
+  <div class="kicker">07 · 收束</div>
+  <div style="display:flex;align-items:center;gap:4vw">
+    <div class="big-char" style="font-size:min(22vh,15vw)">通</div>
+    <div>
+      <h1>一个字<br>装下一年</h1>
+      <div class="lede">「通」字真实传达了两岸民众对这一年的共同感受。<br>—— 台湾中华书学会会长 张炳煌</div>
+    </div>
+  </div>
+</section>
+
+</div>
+<div id="bar"></div>
+<div id="cur">01 / 08</div>
+<div id="hint">← → 翻页 · P 讲稿 · ESC 总览</div>
+<div id="note"><div class="t">讲稿 NOTES</div><div id="note-text"></div></div>
+<div id="ov"></div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var cur=document.getElementById('cur'),bar=document.getElementById('bar');
+  var note=document.getElementById('note'),noteText=document.getElementById('note-text'),ov=document.getElementById('ov');
+  var i=0,pad=function(n){return (n<10?'0':'')+n};
+  function show(n){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===n)});
+    i=n;cur.textContent=pad(n+1)+' / '+pad(slides.length);
+    bar.style.width=((n+1)/slides.length*100)+'%';
+    noteText.textContent=slides[n].getAttribute('data-note')||'';
+  }
+  function step(d){show(i+d)}
+  slides.forEach(function(s,k){
+    var c=document.createElement('div');c.className='ovc'+(k===i?' cur':'');
+    var title=s.querySelector('h1,.big-char');var txt=title?title.textContent.replace(/\s+/g,' ').slice(0,22):('第 '+(k+1)+' 页');
+    c.innerHTML='<b>'+pad(k+1)+'</b>'+txt;
+    c.addEventListener('click',function(){show(k);ov.classList.remove('on')});
+    ov.appendChild(c);
+  });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();step(1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();step(-1)}
+    else if(k==='p'||k==='P'){note.classList.toggle('on')}
+    else if(k==='Escape'){ov.classList.toggle('on')}
+    else if(k==='Home'){show(0)}else if(k==='End'){show(slides.length-1)}
+  });
+  var wl=0;
+  window.addEventListener('wheel',function(e){var now=Date.now();if(now-wl<1000)return;if(Math.abs(e.deltaY)<12)return;wl=now;step(e.deltaY>0?1:-1)},{passive:true});
+  var tx=0;
+  window.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  window.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1)},{passive:true});
+  show(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24000TEU 甲醇双燃料船 · 东方诚信轮</title>
+<style>
+:root{--paper:#fff;--ink:#0a0a0a;--accent:#E8442A;--accent2:#002FA7;--muted:rgba(10,10,10,.58);--helper:rgba(10,10,10,.4);--line:rgba(10,10,10,.14);--line2:rgba(10,10,10,.3);--soft:#f5f5f4;--sans:'Inter','Helvetica Neue','Segoe UI','Microsoft YaHei UI','Microsoft YaHei',sans-serif;--mono:'JetBrains Mono','Cascadia Mono','Consolas',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+#deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;padding:6.5vh 5vw 8vh;display:none;flex-direction:column;justify-content:center;opacity:0}
+.slide.on{display:flex;opacity:1;animation:fade .5s cubic-bezier(.2,0,.3,1)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--helper);margin-bottom:2.4vh;text-transform:uppercase}
+h1{font-weight:300;font-size:min(4.2vw,7.6vh);line-height:1.1;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:min(1.5vw,2.55vh);line-height:1.72;color:var(--muted);max-width:52em;margin-top:2.8vh;font-weight:300}
+.rule{width:54px;height:2px;background:var(--accent);margin-top:3vh}
+.small{font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--helper)}
+.hero{font-weight:200;font-size:min(8vw,14vh);line-height:.96;letter-spacing:-.04em}
+.hero small{font-size:.24em;font-weight:400;letter-spacing:-.01em;margin-left:.15em;opacity:.7}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;margin-top:4vh}
+.facts .f{border-top:1px solid var(--line2);padding-top:1.4vh}
+.facts .f .v{font-weight:200;font-size:min(3.8vw,6.8vh);line-height:1;letter-spacing:-.04em}
+.facts .f .v small{font-size:.34em;font-weight:400;margin-left:.12em;opacity:.6}
+.facts .f .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted);margin-top:1vh;line-height:1.55}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.2vw;margin-top:3vh}
+.card{border-top:2px solid var(--ink);padding-top:1.6vh}
+.card.b{border-top-color:var(--accent)}
+.card h4{font-size:min(1.4vw,2.25vh);font-weight:500;margin-bottom:1vh}
+.card p{font-size:min(1.05vw,1.9vh);line-height:1.72;color:var(--muted);font-weight:300}
+.quote{border-left:3px solid var(--accent);padding:1.5vh 1.4vw;background:var(--soft);font-size:min(1.15vw,2vh);line-height:1.75}
+.cover .big{font-size:min(4vw,7.4vh);line-height:1.14;letter-spacing:-.03em;font-weight:300}
+.cover .big em{font-style:normal;color:var(--accent)}
+.cover .meta{position:absolute;right:5vw;bottom:8vh;text-align:right;font-family:var(--mono);font-size:11px;line-height:1.9;letter-spacing:.12em;color:var(--helper)}
+svg{max-width:100%;max-height:100%}
+#bar{position:fixed;left:0;bottom:0;height:2px;z-index:30;background:var(--accent);transition:width .45s ease}
+#cur{position:fixed;right:5vw;bottom:2.4vh;z-index:30;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--helper)}
+#hint{position:fixed;left:5vw;bottom:2.4vh;z-index:30;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--helper)}
+#note{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:32vh;overflow:auto;background:#0a0a0a;color:#f4f4f4;padding:2vh 5vw 2.6vh;font-size:min(1.15vw,1.95vh);line-height:1.8;display:none}
+#note.on{display:block}
+#note .t{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:#9a9a9a;margin-bottom:.8vh}
+#ov{position:fixed;inset:0;z-index:35;background:rgba(255,255,255,.97);display:none;flex-wrap:wrap;gap:1.4vw;align-content:center;justify-content:center;padding:6vh 5vw}
+#ov.on{display:flex}
+.ovc{width:15vw;height:8.4vw;min-width:110px;min-height:62px;border:1px solid var(--line2);display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;font-size:12px;color:var(--muted);padding:.6vw;text-align:center;line-height:1.4}
+.ovc:hover,.ovc.cur{border-color:var(--accent);color:var(--accent)}
+.ovc.cur{background:var(--soft)}
+.ovc b{font-family:var(--mono);font-size:10px;letter-spacing:.14em;margin-bottom:.5vh;color:var(--helper)}
+.slide.on .box{stroke-dasharray:520;stroke-dashoffset:520;animation:draw 2s .4s cubic-bezier(.2,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.slide.on .smoke{animation:smoke 2.6s ease-in-out infinite alternate}
+@keyframes smoke{from{opacity:.25}to{opacity:.9}}
+@media (max-width:900px){.two,.facts{grid-template-columns:1fr 1fr}.facts{gap:1.4vh}}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<section class="slide cover on" data-note="开场：2026 年 12 月 10 日，全球最大级别 24000TEU 甲醇双燃料集装箱船「东方诚信」轮从江苏南通启航，开启出江试航。今天只看三个数：载箱量、长度、减排。">
+  <div class="kicker">全球最大级别 · 2026.12.10 南通出江试航</div>
+  <div class="hero">24168<small>标准箱</small></div>
+  <div class="big" style="margin-top:2.4vh">「东方诚信」轮<br>全球最大级别<em>甲醇双燃料</em>集装箱船</div>
+  <div class="lede">总长 399.99 米、型宽 61.3 米，最大载箱量 24168 标准箱。搭载甲醇双燃料动力系统，可在甲醇与传统燃油之间灵活切换。</div>
+  <div class="rule"></div>
+  <div class="meta">来源：央视新闻 2026-12-12<br>南通 · 出江试航</div>
+</section>
+
+<section class="slide" data-note="把数字摆出来：总长 399.99 米、宽 61.3 米、最大载箱量 24168 标准箱、绿色甲醇模式每年减少 CO2 约 15 万吨、硫氧化物近零排放。">
+  <div class="kicker">01 · 数字</div>
+  <h1>一艘船<br>三个<em>「最大」</em>里的一个</h1>
+  <div class="facts">
+    <div class="f"><div class="v">399.99<small>m</small></div><div class="l">总长</div></div>
+    <div class="f"><div class="v">61.3<small>m</small></div><div class="l">型宽</div></div>
+    <div class="f"><div class="v">24168<small>TEU</small></div><div class="l">最大载箱量</div></div>
+    <div class="f"><div class="v">~15<small>万吨/年</small></div><div class="l">绿色甲醇模式 CO₂ 减排</div></div>
+  </div>
+  <div class="lede" style="margin-top:3vh">全球最大级别 24000TEU 甲醇双燃料集装箱船 · 江苏南通启航出江试航。</div>
+</section>
+
+<section class="slide" data-note="甲醇双燃料是什么：主机既能烧传统燃油，也能烧甲醇；用绿色甲醇时单船每年减少二氧化碳约 15 万吨，硫氧化物近零排放。注意不要把它说成纯电动。">
+  <div class="kicker">02 · 双燃料怎么理解</div>
+  <div class="cols" style="display:grid;grid-template-columns:1.05fr .95fr;gap:4vw;align-items:center;flex:1;min-height:0">
+    <div>
+      <h1 style="font-size:min(3.3vw,6vh)">既能烧油<br>也能烧<em>绿色甲醇</em></h1>
+      <div class="two" style="grid-template-columns:1fr;gap:1.6vh;margin-top:2.2vh">
+        <div class="card b"><h4>灵活切换</h4><p>搭载甲醇双燃料动力系统，可在甲醇与传统燃油模式之间灵活切换。</p></div>
+        <div class="card"><h4>绿色甲醇模式</h4><p>燃用绿色甲醇时，单船每年可减少二氧化碳排放约 15 万吨，硫氧化物近零排放。</p></div>
+      </div>
+    </div>
+    <figure style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <svg viewBox="0 0 460 300" width="460" height="300" aria-label="集装箱船示意">
+        <rect width="460" height="300" fill="#fafaf8"/>
+        <text x="24" y="36" font-family="JetBrains Mono,Consolas,monospace" font-size="10.5" fill="#888">24000TEU 级 · 示意</text>
+        <path class="box" d="M40 190 L120 190 L132 214 L420 214 L446 246 L40 246 Z" fill="#dfe4ea" stroke="#1a1f27" stroke-width="2"/>
+        <g fill="#002FA7">
+          <rect x="140" y="166" width="26" height="24"/><rect x="172" y="166" width="26" height="24"/><rect x="204" y="166" width="26" height="24"/><rect x="236" y="166" width="26" height="24"/><rect x="268" y="166" width="26" height="24"/><rect x="300" y="166" width="26" height="24"/>
+          <rect x="156" y="138" width="26" height="24"/><rect x="188" y="138" width="26" height="24"/><rect x="220" y="138" width="26" height="24"/><rect x="252" y="138" width="26" height="24"/><rect x="284" y="138" width="26" height="24"/>
+        </g>
+        <rect x="90" y="138" width="34" height="52" fill="#f2f2ef" stroke="#1a1f27"/>
+        <circle cx="384" cy="196" r="8" fill="#E8442A"/>
+        <g class="smoke"><circle cx="384" cy="176" r="9" fill="#bbb" opacity=".5"/><circle cx="394" cy="160" r="12" fill="#bbb" opacity=".35"/><circle cx="404" cy="142" r="15" fill="#bbb" opacity=".2"/></g>
+        <line x1="30" y1="264" x2="430" y2="264" stroke="#bbb" stroke-dasharray="4 5"/>
+        <text x="24" y="290" font-family="JetBrains Mono,Consolas,monospace" font-size="10" fill="#888">来源：央视新闻 2026-12-12 / 央视网 2026-12-12</text>
+      </svg>
+      <div style="font-family:var(--mono);font-size:10.5px;color:var(--helper);margin-top:1vh">船型示意 · 非精确外形</div>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" data-note="同一天新闻里还有另一艘：“沪荣”轮——全球首艘风帆助力甲醇双燃料动力汽车滚装船，12 月 8 日在南通命名交付，总长 199.9 米、型宽 37.7 米、设计载量 7800 标准车位、总装车面积 67076 平方米，绿色甲醇模式全生命周期温室气体减排超 70%。">
+  <div class="kicker">03 · 同一天的另一个「第一」</div>
+  <div class="cols" style="display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center;flex:1;min-height:0">
+    <div>
+      <h1 style="font-size:min(3vw,5.6vh)">「沪荣」轮<br>风帆 + 绿色甲醇</h1>
+      <div class="lede">全球首艘风帆助力甲醇双燃料动力汽车滚装船，12 月 8 日在江苏南通命名交付。</div>
+      <div class="facts" style="grid-template-columns:1fr 1fr;margin-top:2.4vh">
+        <div class="f"><div class="v">7800<small>车位</small></div><div class="l">设计载量</div></div>
+        <div class="f"><div class="v">199.9<small>m</small></div><div class="l">总长 · 型宽 37.7m</div></div>
+        <div class="f"><div class="v">67076<small>m²</small></div><div class="l">总装车面积</div></div>
+        <div class="f"><div class="v">&gt;70<small>%</small></div><div class="l">绿色甲醇全生命周期减排</div></div>
+      </div>
+    </div>
+    <figure style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <svg viewBox="0 0 440 300" width="440" height="300" aria-label="汽车滚装船示意">
+        <rect width="440" height="300" fill="#fafaf8"/>
+        <path d="M40 200 L110 200 L120 228 L410 228 L420 248 L40 248 Z" fill="#dfe4ea" stroke="#1a1f27" stroke-width="2"/>
+        <rect x="70" y="150" width="46" height="50" fill="#f2f2ef" stroke="#1a1f27"/>
+        <g fill="#8fa3b8"><rect x="140" y="178" width="30" height="22"/><rect x="176" y="178" width="30" height="22"/><rect x="212" y="178" width="30" height="22"/><rect x="248" y="178" width="30" height="22"/><rect x="140" y="152" width="30" height="22"/><rect x="176" y="152" width="30" height="22"/><rect x="212" y="152" width="30" height="22"/></g>
+        <line x1="60" y1="70" x2="60" y2="200" stroke="#555" stroke-width="2"/>
+        <path d="M60 80 Q 150 60 240 78 L 240 92 Q 150 74 60 94 Z" fill="#c9d6c2" stroke="#4f6b47"/>
+        <text x="24" y="284" font-family="JetBrains Mono,Consolas,monospace" font-size="10" fill="#888">风帆助力示意 · 非精确外形</text>
+      </svg>
+      <div style="font-family:var(--mono);font-size:10.5px;color:var(--helper);margin-top:1vh">「沪荣」轮 · 汽车滚装船</div>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" data-note="再说一个同日新闻里的工程节点：沪渝蓉高铁崇太长江隧道贯通，用我国自主研制的世界最大直径高铁盾构机“领航号”掘进。“高铁过江不减速”是这条隧道的关键意义。">
+  <div class="kicker">04 · 同日 · 高铁过江不减速</div>
+  <h1>崇太长江隧道<em>贯通</em></h1>
+  <div class="two">
+    <div class="card b"><h4>领航号</h4><p>我国自主研制的世界最大直径高铁盾构机，完成超长距离掘进破壁而出。</p></div>
+    <div class="card"><h4>沪渝蓉高铁</h4><p>沪宁段关键控制性工程——崇太长江隧道贯通，沪渝蓉高铁是「八纵八横」沿江通道主干线。</p></div>
+  </div>
+  <div class="quote" style="margin-top:3vh">「高铁过江不减速」—— 这是隧道贯通对线路的意义。</div>
+  <div class="small" style="margin-top:2.4vh">来源：央视新闻《首个、首艘、首次！本周我国硬核成果持续上新》2026-12-12</div>
+</section>
+
+<section class="slide" data-note="收束：一艘船、一条隧道，都是「硬核成果」。落到一句话——把能源换掉、把时间省掉。念完停。">
+  <div class="kicker">05 · 收束</div>
+  <div class="cover big" style="font-size:min(3.8vw,7vh)">换一种燃料<br>省一段<em>路程</em></div>
+  <div class="lede">2026 年 12 月 · 造船与铁路的「首个 / 首艘 / 首次」</div>
+  <div class="rule"></div>
+  <div class="small" style="margin-top:2vh">来源：央视新闻 2026-12-12；央视网 2026-12-12</div>
+</section>
+
+</div>
+<div id="bar"></div>
+<div id="cur">01 / 06</div>
+<div id="hint">← → 翻页 · P 讲稿 · ESC 总览</div>
+<div id="note"><div class="t">讲稿 NOTES</div><div id="note-text"></div></div>
+<div id="ov"></div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var cur=document.getElementById('cur'),bar=document.getElementById('bar');
+  var note=document.getElementById('note'),noteText=document.getElementById('note-text'),ov=document.getElementById('ov');
+  var i=0,pad=function(n){return (n<10?'0':'')+n};
+  function show(n){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===n)});
+    i=n;cur.textContent=pad(n+1)+' / '+pad(slides.length);
+    bar.style.width=((n+1)/slides.length*100)+'%';
+    noteText.textContent=slides[n].getAttribute('data-note')||'';
+  }
+  function step(d){show(i+d)}
+  slides.forEach(function(s,k){
+    var c=document.createElement('div');c.className='ovc'+(k===i?' cur':'');
+    var title=s.querySelector('h1,.big,.hero');var txt=title?title.textContent.replace(/\s+/g,' ').slice(0,24):('第 '+(k+1)+' 页');
+    c.innerHTML='<b>'+pad(k+1)+'</b>'+txt;
+    c.addEventListener('click',function(){show(k);ov.classList.remove('on')});
+    ov.appendChild(c);
+  });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();step(1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();step(-1)}
+    else if(k==='p'||k==='P'){note.classList.toggle('on')}
+    else if(k==='Escape'){ov.classList.toggle('on')}
+    else if(k==='Home'){show(0)}else if(k==='End'){show(slides.length-1)}
+  });
+  var wl=0;
+  window.addEventListener('wheel',function(e){var now=Date.now();if(now-wl<900)return;if(Math.abs(e.deltaY)<12)return;wl=now;step(e.deltaY>0?1:-1)},{passive:true});
+  var tx=0;
+  window.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  window.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1)},{passive:true});
+  show(0);
+})();
+</script>
+</body>
+</html>

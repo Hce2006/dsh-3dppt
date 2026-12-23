@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月壤里的「水垢」· 嫦娥六号液态水印记</title>
+<style>
+:root{
+  --paper:#fff; --ink:#0a0a0a;
+  --accent:#002FA7; --accent-rgb:0,47,167;
+  --muted:rgba(10,10,10,.68); --helper:rgba(10,10,10,.5);
+  --line:rgba(10,10,10,.14); --line-2:rgba(10,10,10,.28);
+  --soft:#f5f5f4;
+  --sans:'Inter','Segoe UI','Microsoft YaHei UI','Microsoft YaHei',sans-serif;
+  --mono:'JetBrains Mono','Cascadia Mono','Consolas',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+#deck{position:fixed;inset:0;z-index:10}
+.slide{position:absolute;inset:0;padding:6.5vh 5vw 8vh;display:none;flex-direction:column;justify-content:center;opacity:0}
+.slide.on{display:flex;opacity:1;animation:fade .55s cubic-bezier(.2,0,.3,1)}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--helper);text-transform:uppercase;margin-bottom:2.2vh}
+h1{font-weight:300;font-size:min(4vw,7.2vh);line-height:1.14;letter-spacing:-.03em}
+h1 b{font-weight:400;color:var(--accent)}
+.lede{font-size:min(1.55vw,2.6vh);line-height:1.72;color:var(--muted);max-width:52em;margin-top:2.8vh;font-weight:300}
+.rule{width:54px;height:2px;background:var(--accent);margin:3.2vh 0 0}
+.small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--helper)}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:4vw;align-items:center;flex:1;min-height:0}
+.cols.even{grid-template-columns:1fr 1fr}
+.stack{display:flex;flex-direction:column;gap:2.2vh}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw;margin-top:4vh}
+.facts .f .v{font-size:min(4vw,7vh);font-weight:200;letter-spacing:-.04em;line-height:1}
+.facts .f .v small{font-size:.32em;font-weight:400;margin-left:.15em;opacity:.6}
+.facts .f .l{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);margin-top:1vh}
+.sil{display:flex;gap:1.2vw;flex-wrap:wrap}
+.sil span{border:1px solid var(--line-2);padding:6px 11px;font-size:12px;color:var(--muted)}
+.sil span.on{border-color:var(--accent);color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.4vw;margin-top:3vh}
+.card{border-top:2px solid var(--ink);padding-top:1.6vh}
+.card h4{font-size:min(1.35vw,2.2vh);font-weight:500;margin-bottom:1vh}
+.card p{font-size:min(1.05vw,1.85vh);line-height:1.7;color:var(--muted);font-weight:300}
+.card.b{border-top-color:var(--accent)}
+.note-box{border-left:3px solid var(--accent);padding:1.6vh 1.4vw;background:var(--soft);font-size:min(1.05vw,1.9vh);line-height:1.72;color:var(--ink)}
+figure{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--helper);margin-top:1.2vh;text-align:center}
+svg{max-width:100%;max-height:100%}
+/* 封面 */
+.cover .big{font-size:min(3.9vw,7vh);line-height:1.2;letter-spacing:-.02em;font-weight:300}
+.cover .big em{font-style:normal;color:var(--accent)}
+.cover .meta{position:absolute;right:5vw;bottom:8vh;text-align:right;font-family:var(--mono);font-size:11px;line-height:1.9;letter-spacing:.12em;color:var(--helper)}
+/* 进度条 / 页码 / 提示 / 讲稿 / 总览 */
+#bar{position:fixed;left:0;bottom:0;height:2px;z-index:30;background:var(--accent);transition:width .45s ease}
+#cur{position:fixed;right:5vw;bottom:2.4vh;z-index:30;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--helper)}
+#hint{position:fixed;left:5vw;bottom:2.4vh;z-index:30;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--helper)}
+#note{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:32vh;overflow:auto;background:#0a0a0a;color:#f4f4f4;padding:2vh 5vw 2.6vh;font-size:min(1.15vw,1.95vh);line-height:1.8;display:none}
+#note.on{display:block}
+#note .t{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:#9a9a9a;margin-bottom:.8vh}
+#ov{position:fixed;inset:0;z-index:35;background:rgba(255,255,255,.97);display:none;flex-wrap:wrap;gap:1.4vw;align-content:center;justify-content:center;padding:6vh 5vw}
+#ov.on{display:flex}
+.ovc{width:15vw;height:8.4vw;min-width:110px;min-height:62px;border:1px solid var(--line-2);display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;font-size:12px;color:var(--muted);padding:.6vw;text-align:center;line-height:1.4}
+.ovc:hover{border-color:var(--accent);color:var(--accent)}
+.ovc.cur{border-color:var(--accent);color:var(--accent);background:var(--soft)}
+.ovc b{font-family:var(--mono);font-size:10px;letter-spacing:.14em;margin-bottom:.5vh;color:var(--helper)}
+/* 动画：矿脉生长 */
+.slide.on .vein{stroke-dasharray:140;stroke-dashoffset:140;animation:draw 1.9s .5s cubic-bezier(.2,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.slide.on .pulse{animation:pulse 2.4s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.35}to{opacity:1}}
+@media (max-width:900px){.cols,.cols.even,.facts,.two{grid-template-columns:1fr}.facts{gap:1.2vh}.cols{gap:2vh}}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- 00 封面 -->
+<section class="slide cover on" data-note="开场：2026 年 12 月 10 日—11 日，央视新闻和科普中国报道——嫦娥六号月壤样品里，南京大学团队发现了液态水曾经活动过的矿物印记。今天只讲这一粒月壤能证明什么、不能证明什么。">
+  <div class="kicker">嫦娥六号 · 月壤样品 · 2026.12.10</div>
+  <div class="big">月壤里那层<em>「水垢」</em><br>记着一次液态水的经过</div>
+  <div class="lede">不是找水，是找「水来过」的证据。南京大学张爱铖团队与国家纳米科学中心郑强合作，在一粒 80×55 微米的钛铁矿碎屑里，发现了呈细脉状生长的磁铁矿。</div>
+  <div class="rule"></div>
+  <div class="meta">嫦娥六号 · 月球背面采样<br>南京大学 · 国家纳米科学中心<br>2026 · DECEMBER</div>
+</section>
+
+<!-- 01 结论 -->
+<section class="slide" data-note="这一页就一句话：月球背面的一粒月壤里，有液态水留下的矿物印记。注意「液态水活动」是已经发生过的历史事件，不是现在还有水。">
+  <div class="kicker">01 · 结论先行</div>
+  <h1>月球背面的一粒月壤里<br>发现了<em style="font-style:normal;color:var(--accent)">液态水</em>留下的矿物印记</h1>
+  <div class="facts">
+    <div class="f"><div class="v">80<small>×55 µm</small></div><div class="l">一颗钛铁矿碎屑</div></div>
+    <div class="f"><div class="v">5–15<small>nm</small></div><div class="l">磁铁矿晶粒直径</div></div>
+    <div class="f"><div class="v">~35<small>cm</small></div><div class="l">推测的液态水活动深度（月表以下）</div></div>
+  </div>
+  <div class="lede" style="margin-top:3vh">首次为「月球曾经存在液态水」提供了岩石学证据 · 来源：央视新闻 2026-12-11、科普中国 2026-12-14</div>
+</section>
+
+<!-- 02 那一粒 -->
+<section class="slide" data-note="放大看这一粒：长 80 微米、宽 55 微米，比头发丝还细——一根头发丝大概 70 微米。碎屑内部纵横全是裂隙，有些裂隙壁上贴着一层极细的新生矿物。">
+  <div class="kicker">02 · 那一粒碎屑</div>
+  <div class="cols">
+    <div class="stack">
+      <h1 style="font-size:min(3vw,5.4vh)">一根头发丝那么细的颗粒里<br>全是裂隙</h1>
+      <div class="lede">钛铁矿碎屑长约 80 微米、宽约 55 微米。它内部的裂隙不是新裂的——裂隙壁上贴着一层极细的新生矿物，那是后来流体带进来的物质沉淀下来的。</div>
+      <div class="small">示意图 · 非实测比例</div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 520 420" width="520" height="420" aria-label="钛铁矿碎屑裂隙示意图">
+        <rect width="520" height="420" fill="#fafaf8"/>
+        <defs>
+          <linearGradient id="grainG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2b3442"/><stop offset="1" stop-color="#0f131a"/>
+          </linearGradient>
+        </defs>
+        <polygon points="80,70 400,40 470,220 420,370 150,390 55,240" fill="url(#grainG)" opacity=".92"/>
+        <g stroke="#8a97a8" stroke-width="1.1" fill="none" opacity=".7">
+          <polyline class="vein" points="110,120 190,150 240,120 300,160 330,300"/>
+          <polyline class="vein" points="90,250 170,230 230,270 320,250 400,300"/>
+          <polyline class="vein" points="230,80 260,180 250,260 300,360"/>
+          <polyline class="vein" points="150,330 220,350 300,320 380,160"/>
+        </g>
+        <g fill="#c9d6e8" class="pulse">
+          <circle cx="190" cy="150" r="2.6"/><circle cx="300" cy="160" r="2.2"/>
+          <circle cx="230" cy="270" r="2.4"/><circle cx="320" cy="250" r="2.2"/>
+          <circle cx="260" cy="180" r="2.4"/><circle cx="380" cy="160" r="2.2"/>
+          <circle cx="220" cy="350" r="2.0"/><circle cx="150" cy="330" r="2.0"/>
+        </g>
+        <g font-family="JetBrains Mono,Consolas,monospace" font-size="11" fill="#555">
+          <line x1="470" y1="220" x2="505" y2="220" stroke="#999"/><text x="452" y="236">裂隙壁上</text><text x="452" y="250">新生的磁铁矿</text>
+          <line x1="80" y1="70" x2="26" y2="54" stroke="#999"/><text x="8" y="48">钛铁矿碎屑</text>
+          <text x="60" y="405" fill="#888">放大示意 · 现实比例更极端：细脉宽度不到 200 纳米</text>
+        </g>
+      </svg>
+      <figcaption>钛铁矿碎屑中的细脉状磁铁矿示意（据公开报道绘制）</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 03 水垢类比 -->
+<section class="slide" data-note="关键类比来自张爱铖本人：水瓶没有水垢，只有用过很久才会沉淀。水可以倒干，水垢还在。水渗进裂隙→环境变化→溶质沉淀→矿物贴壁生长，最后中间还留着空隙。这个形状只有在「从液体里沉淀」才会出现。">
+  <div class="kicker">03 · 怎么形成的</div>
+  <div class="cols">
+    <div class="stack">
+      <h1 style="font-size:min(3vw,5.4vh)">水干了，<em style="font-style:normal;color:var(--accent)">水垢</em>还在</h1>
+      <div class="lede">含溶质的水渗入岩石裂隙，环境变化后，水里的物质慢慢沉淀，在裂隙内壁长出新生矿物。后来水消失，这些矿物留了下来。</div>
+      <div class="note-box">这就像水瓶里的水垢：水可以倒干，但水垢还在，说明它曾经被用过。</div>
+      <div class="lede" style="margin-top:0">细脉只贴在裂隙壁上，没有把裂隙填满——中间留着空隙，正是「先有裂缝，再有流体进入，最后沉淀」的顺序。</div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 480 360" width="480" height="360" aria-label="裂隙沉淀四步示意">
+        <rect width="480" height="360" fill="#fafaf8"/>
+        <g font-family="JetBrains Mono,Consolas,monospace" font-size="11" fill="#555">
+          <text x="20" y="30">① 裂隙</text><text x="140" y="30">② 流体进入</text><text x="260" y="30">③ 贴壁沉淀</text><text x="380" y="30">④ 水干了</text>
+        </g>
+        <g transform="translate(10,55)">
+          <rect x="10" y="40" width="80" height="150" fill="#1a2230"/><polygon points="50,10 50,40 40,90 70,120 50,150 50,190 60,230 10,190 10,40" fill="#fafaf8"/>
+          <polygon points="10,40 50,40 40,90 70,120 50,150 50,190 60,230 10,190" fill="none" stroke="#fff" stroke-width="2"/>
+        </g>
+        <g transform="translate(120,55)">
+          <rect x="10" y="40" width="80" height="150" fill="#1a2230"/><polygon points="50,40 40,90 70,120 50,150 50,190 60,230 10,190 10,40" fill="#274a6b"/>
+        </g>
+        <g transform="translate(240,55)">
+          <rect x="10" y="40" width="80" height="150" fill="#1a2230"/>
+          <polyline points="50,40 40,90 70,120 50,150 50,190 60,230" fill="none" stroke="#c9d6e8" stroke-width="5" opacity=".95"/>
+          <polygon points="10,40 50,40 40,90 70,120 50,150 50,190 60,230 10,190" fill="none" stroke="#9aa8ba" stroke-width="1.5"/>
+        </g>
+        <g transform="translate(360,55)">
+          <rect x="10" y="40" width="80" height="150" fill="#1a2230"/>
+          <polyline points="50,40 40,90 70,120 50,150 50,190 60,230" fill="none" stroke="#c9d6e8" stroke-width="5" opacity=".95"/>
+          <polygon points="10,40 50,40 40,90 70,120 50,150 50,190 60,230 10,190" fill="none" stroke="#9aa8ba" stroke-width="1.5"/>
+        </g>
+        <text x="20" y="330" font-family="JetBrains Mono,Consolas,monospace" font-size="10" fill="#888">截面示意 · 细脉沿裂隙壁生长，中央仍留空隙</text>
+      </svg>
+      <figcaption>磁铁矿细脉的形成顺序</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 04 证据 -->
+<section class="slide" data-note="科研团队做了排除法：人为污染、陨石撞击、气体直接冷凝，以及其他成因，都被逐条排除。留下的是磁铁矿细脉 + 少量铁的硫化物这个组合。单独有磁铁矿不稀奇，稀奇的是「细脉状贴壁生长」。">
+  <div class="kicker">04 · 为什么不是别的</div>
+  <h1>磁铁矿本身不稀奇<br><em style="font-style:normal;color:var(--accent)">细脉状</em>才稀奇</h1>
+  <div class="two">
+    <div class="card b"><h4>排除 ① 人为污染</h4><p>从样品制备、矿物成分、生长形态、形成环境多角度综合判断，排除了制样过程带入污染的可能。</p></div>
+    <div class="card"><h4>排除 ② 陨石撞击</h4><p>撞击产生的高温高压无法解释「从液体里慢慢沉淀」这种沿裂隙壁生长的形态。</p></div>
+    <div class="card"><h4>排除 ③ 气体直接冷凝</h4><p>如果是气体直接冷凝成矿物，不会呈现细脉沿裂隙壁沉淀、中间留空隙的结构。</p></div>
+    <div class="card b"><h4>留下 ④ 含水流体沉淀</h4><p>磁铁矿（5–15 nm）伴少量铁的硫化物，贴着裂隙壁生长——符合水垢形成的机理。</p></div>
+  </div>
+  <div class="sil" style="margin-top:3.4vh"><span>磁铁矿</span><span class="on">细脉状</span><span>贴壁生长</span><span>中央留空隙</span><span>铁的硫化物</span></div>
+</section>
+
+<!-- 05 意义与推测 -->
+<section class="slide" data-note="两个「意义」要说准：一是首次给月球曾经存在液态水提供岩石学证据；二是团队推测液态水活动位置可能在月表以下约 35 厘米。注意「推测」两个字，不是实锤深度。">
+  <div class="kicker">05 · 这意味着什么</div>
+  <div class="cols">
+    <div class="stack">
+      <h1 style="font-size:min(3.2vw,5.6vh)">第一次从岩石里<br>拿到了<em style="font-style:normal;color:var(--accent)">液态水</em>的物证</h1>
+      <div class="two" style="grid-template-columns:1fr;gap:1.8vh;margin-top:0">
+        <div class="card b"><h4>岩石学证据</h4><p>此前月球上的水多以羟基、水冰等形式被讨论；这次是在矿物里找到液态水活动的直接印记。</p></div>
+        <div class="card"><h4>活动深度推测：月表以下约 35 cm</h4><p>这是研究团队对当时液态水活动位置的推测，不是直接测到的深度。</p></div>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 420 380" width="420" height="380" aria-label="月表以下35厘米示意">
+        <rect width="420" height="380" fill="#fafaf8"/>
+        <rect x="0" y="70" width="420" height="310" fill="#e9e9e6"/>
+        <rect x="0" y="70" width="420" height="16" fill="#0a0a0a"/>
+        <line x1="40" y1="70" x2="40" y2="380" stroke="#9a9a96" stroke-dasharray="4 5"/>
+        <line x1="40" y1="70" x2="40" y2="200" stroke="#002FA7" stroke-width="2"/>
+        <text x="54" y="58" font-family="JetBrains Mono,Consolas,monospace" font-size="11" fill="#555">月表</text>
+        <text x="60" y="140" font-family="JetBrains Mono,Consolas,monospace" font-size="11" fill="#002FA7">0 cm</text>
+        <line x1="30" y1="200" x2="150" y2="200" stroke="#002FA7" stroke-dasharray="3 3"/>
+        <text x="160" y="205" font-family="JetBrains Mono,Consolas,monospace" font-size="11" fill="#002FA7">~35 cm（推测）</text>
+        <rect x="240" y="168" width="76" height="42" fill="#1a2230" transform="rotate(-8 278 189)"/>
+        <polyline points="252,186 280,174 304,192" fill="none" stroke="#c9d6e8" stroke-width="2.4"/>
+        <text x="250" y="240" font-family="JetBrains Mono,Consolas,monospace" font-size="10" fill="#666">液态水活动带（示意）</text>
+        <text x="40" y="345" font-family="JetBrains Mono,Consolas,monospace" font-size="10" fill="#888">“水垢”样的矿物印记，留在了这一深度</text>
+      </svg>
+      <figcaption>液态水活动深度示意 · 研究团队推测</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 06 不能证明 -->
+<section class="slide" data-note="这一页主动交代局限：它证明的是「曾经有过液态水活动」，不是「现在还有水」，不是「有海洋」，更不是「有生命」。样品只有一粒，深度是推测，形成机制还需要更多样品验证。">
+  <div class="kicker">06 · 别说过头</div>
+  <h1>它证明的，和它<em style="font-style:normal;color:#c0392b">没有</em>证明的</h1>
+  <div class="two">
+    <div class="card b"><h4>它证明了</h4><p>月球地下曾经存在液态水活动。</p><p>月球上的水不只是水冰或羟基，还能有液态水的矿物证据。</p></div>
+    <div class="card"><h4>它没证明</h4><p>月球现在还有液态水；月球有地下海洋；月球存在生命。</p><p>35 cm 是推测，不是测量值；机制仍需更多样品佐证。</p></div>
+  </div>
+  <div class="note-box" style="margin-top:3vh;color:#0a0a0a;font-size:min(1.15vw,2vh)">已知局限 · 如实说明：样品来自嫦娥六号月球背面采样；单颗碎屑的矿物学观察给出的是「一次液态水活动的记录」，不能外推到全球、全月或当前状态。</div>
+</section>
+
+<!-- 07 方法 -->
+<section class="slide" data-note="方法清单：一粒 80×55 微米的钛铁矿碎屑、裂隙、新生矿物层；磁铁矿晶粒 5–15 纳米、细脉宽度不到 200 纳米；用多角度分析排除污染和撞击。尺度感很重要：纳米级。">
+  <div class="kicker">07 · 尺度与方法</div>
+  <div class="cols">
+    <div class="stack">
+      <h1 style="font-size:min(3vw,5.4vh)">头发丝直径的<br>几百分之一</h1>
+      <div class="facts" style="grid-template-columns:1fr 1fr;margin-top:2vh">
+        <div class="f"><div class="v">80<small>µm</small></div><div class="l">碎屑长度</div></div>
+        <div class="f"><div class="v">55<small>µm</small></div><div class="l">碎屑宽度</div></div>
+        <div class="f"><div class="v">&lt;200<small>nm</small></div><div class="l">磁铁矿细脉宽度</div></div>
+        <div class="f"><div class="v">5–15<small>nm</small></div><div class="l">磁铁矿晶粒</div></div>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 400 320" width="400" height="320" aria-label="尺度对比">
+        <rect width="400" height="320" fill="#fafaf8"/>
+        <line x1="40" y1="80" x2="340" y2="80" stroke="#0a0a0a" stroke-width="3"/>
+        <text x="40" y="64" font-family="JetBrains Mono,Consolas,monospace" font-size="11" fill="#555">人的头发直径 ~70 µm</text>
+        <rect x="150" y="160" width="110" height="80" fill="#1a2230"/>
+        <text x="150" y="152" font-family="JetBrains Mono,Consolas,monospace" font-size="11" fill="#555">钛铁矿碎屑 80×55 µm</text>
+        <line x1="330" y1="160" x2="330" y2="240" stroke="#002FA7" stroke-width="1"/>
+        <text x="250" y="272" font-family="JetBrains Mono,Consolas,monospace" font-size="10.5" fill="#002FA7">细脉宽 &lt;200 nm —— 头发的几百分之一</text>
+        <text x="40" y="305" font-family="JetBrains Mono,Consolas,monospace" font-size="10" fill="#888">尺度示意，未按比例</text>
+      </svg>
+      <figcaption>从 70 微米到 5 纳米</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 08 收束 -->
+<section class="slide cover" data-note="收束一句话：水可以蒸发，矿物会替它作证。我们不是在月球上找到了水，而是找到了水来过的痕迹。">
+  <div class="kicker">08 · 收束</div>
+  <div class="big">水可以蒸发<br>矿物会替它<em>作证</em></div>
+  <div class="lede">嫦娥六号月壤研究 · 2026 年 12 月</div>
+  <div class="rule"></div>
+  <div class="meta">资料来源：央视新闻《月壤里「水垢」记录月球液态水痕迹》2026-12-11；<br>科普中国 2026-12-14；人民日报 2026-12-12</div>
+</section>
+
+</div>
+
+<div id="bar"></div>
+<div id="cur">01 / 09</div>
+<div id="hint">← → 翻页 · P 讲稿 · ESC 总览</div>
+<div id="note"><div class="t">讲稿 NOTES</div><div id="note-text"></div></div>
+<div id="ov"></div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var cur=document.getElementById('cur'), bar=document.getElementById('bar');
+  var note=document.getElementById('note'), noteText=document.getElementById('note-text');
+  var ov=document.getElementById('ov');
+  var i=0;
+  function pad(n){return (n<10?'0':'')+n}
+  function show(n){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===n)});
+    i=n;
+    cur.textContent=pad(n+1)+' / '+pad(slides.length);
+    bar.style.width=((n+1)/slides.length*100)+'%';
+    var t=slides[n].getAttribute('data-note')||'';
+    noteText.textContent=t;
+  }
+  function step(d){show(i+d)}
+  slides.forEach(function(s,k){
+    var c=document.createElement('div');
+    c.className='ovc'+(k===i?' cur':'');
+    var title=s.querySelector('h1,.big');
+    var txt=title?title.textContent.replace(/\s+/g,' ').slice(0,26):('第 '+(k+1)+' 页');
+    c.innerHTML='<b>'+pad(k+1)+'</b>'+txt;
+    c.addEventListener('click',function(){show(k);ov.classList.remove('on')});
+    ov.appendChild(c);
+  });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();step(1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();step(-1)}
+    else if(k==='p'||k==='P'){note.classList.toggle('on')}
+    else if(k==='Escape'){ov.classList.toggle('on')}
+    else if(k==='Home'){show(0)} else if(k==='End'){show(slides.length-1)}
+  });
+  var wl=0;
+  window.addEventListener('wheel',function(e){
+    var now=Date.now(); if(now-wl<900) return; if(Math.abs(e.deltaY)<12) return;
+    wl=now; step(e.deltaY>0?1:-1);
+  },{passive:true});
+  var tx=0;
+  window.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  window.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-tx;
+    if(Math.abs(dx)>50) step(dx<0?1:-1);
+  },{passive:true});
+  show(0);
+})();
+</script>
+</body>
+</html>
