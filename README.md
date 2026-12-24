@@ -51,17 +51,18 @@ lib/
   index.js        Host 半边：路由 + 注册 skill / tools / 素材库
   client.js       浏览器半边：侧栏入口 + 面板 iframe
   tools.js        5 个工具（工具声明见下方「给模型的工具」）
-  assets.js       素材库：19 条内置零件 + 用户登记
+  assets.js       素材库：23 条内置零件 + 用户登记
   assets-extra.js 新增的 4 条：涡扇发动机 / Blender 无界面建模 / 拆解滑杆 / 坐标轴
   assets-extra2.js 新增的 5 条：SVG 示意图 / 热点 deck 骨架 / 预览浮层 / 热点事实口径 / 浅底纹理
+  assets-extra3.js 新增的 4 条：地形沙盘 / 剖切面滑杆 / 3D 标注引线 / 程序化材质
   recipes.js      13 个模板 + 10 个案例
   skills.js       把 SKILL.md 注册进 DSH
   library.js      作品库（登记做过的 deck）
   _schema-check.mjs  工具声明自查（照 DSH 的校验规则复刻）
   _smoke.mjs      完整启动模拟（重启前先跑一遍）
 gallery/          面板页面：概览 / 模板库 / 素材库 / 案例 / 作品 / 方法论
-                  + preview.html/css/core.js/demos.js/j35.js 素材交互预览
-                  + thumbs/（19 张 960×540 缩略图）+ preview-assets/（Blender 渲染参考图）
+                  + preview.html/css/core.js/demos.js/demos-extra.js/j35.js 素材交互预览
+                  + thumbs/（23 张 960×540 缩略图）+ preview-assets/（Blender 渲染参考图）
 skills/           3dppt 方法论 + 可复用资产
 ```
 
@@ -69,7 +70,7 @@ skills/           3dppt 方法论 + 可复用资产
 
 **模板库** —— 13 条可直接用的提示词骨架。点「用这个」在新对话里填好草稿，补内容再发，不会直接发送。
 
-**素材库** —— 19 条可复用零件，分五类：建模 / 贴图 / 版面 / 交互 / 踩坑。**每条都带代码、要点和踩过的坑（共 50 个坑）**，并配了 960×540 缩略图和**可交互实时预览**：点缩略图或「▶ 预览」在面板浮层里打开，3D 类可拖拽旋转、滚轮缩放，有的还能切拆解 / 滑杆 / 只看翼面 / 截面环。这是用得越久越值钱的部分。
+**素材库** —— 23 条可复用零件，分五类：建模 / 贴图 / 版面 / 交互 / 踩坑。**每条都带代码、要点和踩过的坑（共 70 个坑）**，并配了 960×540 缩略图和**可交互实时预览**：点缩略图或「▶ 预览」在面板浮层里打开，3D 类可拖拽旋转、滚轮缩放，有的还能切拆解 / 滑杆 / 只看翼面 / 截面环。这是用得越久越值钱的部分。
 
 **案例** —— 10 个真实项目与近期热点选题的结构拆解（嵌入式答辩 / 3D 诗集 / 珠海航展 / 嫦娥六号 / HIAF / C919 / 轨道数据中心 / 东方诚信轮 / 年度汉字「通」/ 最佳旅游乡村），点「预览」在面板内直接打开，可复用结构。
 
@@ -78,7 +79,7 @@ skills/           3dppt 方法论 + 可复用资产
 ## 素材预览
 
 素材预览是独立静态页 `/3dppt/preview.html?id=<素材 id>`，由 `previews-meta.js` 里的说明驱动；
-`preview-demos.js` 给 19 条内置素材各写了一个演示，`preview-core.js` 提供轨道取景器，
+`preview-demos.js` 给前 19 条内置素材各写了一个演示，第三轮新增的 4 条在 `preview-demos-extra.js`（配 `preview-extra.css`，复用 `DF.makeTurbofan`），`preview-core.js` 提供轨道取景器，
 `preview-j35.js` 是机翼 / 机身两条预览共用的 J-35 参考外形模型（机翼：只看翼面 / 全机；机身：看全机 / 截面环）。
 `?thumb=1` 渲染缩略图用；改完模型重新渲染 `thumbs/<id>.jpg` 即可刷新素材卡片。
 
@@ -128,8 +129,15 @@ node lib/_smoke.mjs
 ## 依赖
 
 - 运行时无第三方依赖（Three.js 内联在模板里）
-- 可选：Python + Pillow + numpy，用于像素诊断
+- 可选：Python + Pillow + numpy，用于像素诊断。`deck_forge_audit` 会先找 DSH 自带运行时里的 Python（`$DSH_HOME/dsh-runtimes/…/dependencies/python/python.exe` 或桌面端 `resources/runtime/…`），找不到再回退 PATH 的 `python` / `python3` / `py -3`；也可用 `DSH_PYTHON` 指定解释器。
 - 可选：Blender 4.3（只在制作新素材时用来验参考模型，插件运行不需要）
+
+## 适配新版 DSH（0.3.0-rc.5）
+
+- `engines.dsh` 从 `>=0.2.1-rc.2 <0.3.0` 改为 `^0.3.0-rc.5`：旧区间把 0.3.0 正式版挡在门外，必须更新。
+- WebServer 路由显式声明 `auth` 准入规则：面板 / 预览 / 缩略图 / 案例 / skill 资源这些只读静态文件 `anonymous`；`/api/*`、`/works/*` 与所有写接口（POST）`required`。规则先 `decodeURIComponent` 再判断，`/3dppt/%61pi/catalog` 这类编码路径绕不过去（在 0.3.0-rc.5 真实 web Host 上验过匿名 200 / 受保护 401）。
+- `deck_forge_audit` 适配：新版桌面端 PATH 里没有 `python`，改为自动发现 DSH 自带运行时的 Python；`json: true` 之前只传裸 `--json`（脚本实际要文件名）会失败，现在写临时文件并把 JSON 附在结果后面，用完清理。
+- 工具注册包进 `ctx.effect`，插件重载时旧工具随 fiber 注销；在 0.3.0-rc.5 上按 `plugin_manager set_plugin` 热重载后 5 个工具、面板、预览、草稿注入均正常工作。
 
 ## 许可
 
@@ -137,4 +145,4 @@ MIT
 
 ---
 
-**状态**：v0.4.4，测试版。引擎、素材库（19 条 / 50 个坑，带缩略图与可交互预览）、案例库（10 个）已经齐了；`wing-section` / `fuselage` 两条预览已换上 J-35 参考外形。
+**状态**：v0.5.0，测试版，适配 DeepSeek Harness 0.3.0-rc.5。引擎、素材库（23 条 / 70 个坑，带缩略图与可交互预览，第三轮新增地形沙盘 / 剖切面滑杆 / 3D 标注引线 / 程序化材质）、案例库（10 个）已经齐了；`wing-section` / `fuselage` 两条预览已换上 J-35 参考外形。

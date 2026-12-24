@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "3D deck forge",
-    "description": "Build three-dimensional exploded-view presentation decks with Three.js. Ships with a skill, 13 templates, 10 example cases, 19 reusable assets (with thumbnails and interactive live previews), and pixel-based screenshot diagnostics for when no vision model is available. Requires a browser with WebGL; without it the deck falls back to a text-and-image mode that keeps every panel readable."
+    "description": "Build three-dimensional exploded-view presentation decks with Three.js. Ships with a skill, 13 templates, 10 example cases, 23 reusable assets (with thumbnails and interactive live previews), and pixel-based screenshot diagnostics for when no vision model is available. Requires a browser with WebGL; without it the deck falls back to a text-and-image mode that keeps every panel readable."
   }
 }

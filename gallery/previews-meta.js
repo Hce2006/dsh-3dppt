@@ -82,4 +82,20 @@ window.DECK_FORGE_PREVIEW_META = {
     caption: '几笔 SVG 画地形 / 海 / 林，透明度压到 8–15%：有在地感，又不抢字。',
     hint: '悬停卡片看纹理',
   },
+  'terrain-stepped': {
+    caption: '0..1 高程场按 16 阶量化成台地，叠一层浅水；等高线在连续场上用 marching squares 找。水面略高于 0，岸线和 z-fighting 一起解决。',
+    hint: '拖动旋转 · 调层数 · 开关等高线 · 切分阶 / 光滑',
+  },
+  'section-clip': {
+    caption: '一张 Plane 法线 (-1,0,0)：保留 x ≤ cut 的一半。局部裁剪只挂在发动机材质上，地面和阴影都不切。',
+    hint: '拉滑杆切 · 开关剖切 · 拖动看内部',
+  },
+  'callout-labels': {
+    caption: '五个锚点是模型局部坐标，每帧 localToWorld → project(camera) 投到屏幕；HTML 标签 + SVG 引线跟着相机走。',
+    hint: '拖动旋转 · 标注跟手 · 开关标注',
+  },
+  'procedural-materials': {
+    caption: '512² Canvas 噪声：大理石细脉 / 车削木年轮 / 横向拉丝金属；u 只用 cos/sin 采样，球面背面没有竖缝。',
+    hint: '拖动旋转 · 点材质按钮拉近看',
+  },
 }
